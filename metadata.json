@@ -1,0 +1,6 @@
+{
+  "name": "Tripora",
+  "description": "Travel beautifully. Plan intelligently. Editorial destination discovery and calm AI trip itinerary planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

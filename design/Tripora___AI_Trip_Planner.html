@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Trip Planner — Tripora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55ec9d6863b4b6d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#FAF9F6',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#171717',
+        'muted-grey': '#858585',
+        'forest-green': '#315C4C',
+        'soft-sage': '#E9EFE9',
+        'warm-sand': '#EDE7DD',
+        'success': '#234E3F',
+        'on-success': '#FFFFFF',
+        'warning': '#7A5900',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#315C4C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9EFE9',
+        'light-on-primary-container': '#083729',
+        'light-secondary': '#615E56',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE7DD',
+        'light-on-secondary-container': '#1D1B16',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-low': '#F6F0E6',
+        'light-surface-container': '#EDE7DD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-variant': '#5F5E5E',
+        'light-outline': '#8A938E',
+        'light-outline-variant': '#DCE4DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-[72px] flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="../landing/TriporaLanding.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M5.5 16.5C9.5 12.5 18.5 12.5 22.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M14 4.5V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <circle cx="14" cy="14" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-surface" data-design-text-token="title-lg">Tripora</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../discover/TriporaDiscover.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Discover</a>
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-light-primary underline underline-offset-8 decoration-2 py-1" data-design-text-token="label-lg">AI Planner</a>
+          <a href="../itinerary/TriporaItinerary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">My Trips</a>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full bg-transparent text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+          <a href="#planner-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
+          <a href="../discover/TriporaDiscover.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Discover</a>
+          <a href="#top" class="py-2 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">AI Planner</a>
+          <a href="../itinerary/TriporaItinerary.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">My Trips</a>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">About</a>
+          <a href="#signin" class="py-2 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Sign in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-16">
+
+        <!-- Page Heading + Stepper Progress Indicator -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-10 border-b border-light-outline-variant mb-10">
+          <div class="flex flex-col gap-gutter-xs max-w-xl">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">AI Trip Planner</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Design your next journey
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Share your dates, pace, and interests. Tripora structures a balanced day-by-day route with illustrative budget estimates.
+            </p>
+          </div>
+
+          <!-- 3-Step Progress Indicator -->
+          <nav aria-label="Trip creation steps" class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+            <button type="button" data-step-btn="1" aria-current="step" class="step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors">
+              <span class="font-mono text-mono-md">1</span>
+              <span data-design-text-token="label-md">Route &amp; Dates</span>
+            </button>
+            <span class="w-4 h-px bg-light-outline-variant hidden sm:block" aria-hidden="true"></span>
+            <button type="button" data-step-btn="2" class="step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md hover:text-light-on-surface transition-colors">
+              <span class="font-mono text-mono-md">2</span>
+              <span data-design-text-token="label-md">Budget &amp; Style</span>
+            </button>
+            <span class="w-4 h-px bg-light-outline-variant hidden sm:block" aria-hidden="true"></span>
+            <button type="button" data-step-btn="3" class="step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md hover:text-light-on-surface transition-colors">
+              <span class="font-mono text-mono-md">3</span>
+              <span data-design-text-token="label-md">Preferences</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Split Workspace: 7-col Form + 5-col Live Trip Brief -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Multi-Step Form -->
+          <form id="planner-form" novalidate class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+
+            <!-- STEP 1: Route, Dates & Travellers -->
+            <div id="step-panel-1" class="step-panel flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Where and when are you traveling?</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter your starting city, destination, travel dates, and party size.</p>
+              </div>
+
+              <!-- Origin & Destination -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="origin-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Starting location</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5" aria-hidden="true">trip_origin</span>
+                    <input id="origin-input" type="text" required value="Bengaluru, India" placeholder="City or airport" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                  <p id="origin-error" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">Please enter a starting location.</p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dest-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Destination</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary absolute left-3.5" aria-hidden="true">location_on</span>
+                    <input id="dest-input" type="text" required value="Coorg, Karnataka" placeholder="City, region, or country" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                  <p id="dest-error" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">Please choose a destination.</p>
+                </div>
+              </div>
+
+              <!-- Quick Destination Suggestions -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Quick pick:</span>
+                <button type="button" data-dest-pick="Coorg, Karnataka" data-img="../../images/dest_coorg.jpg" class="dest-pick-chip rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary px-gutter-md py-1 font-label text-label-md transition-colors">
+                  <span data-design-text-token="label-md">Coorg</span>
+                </button>
+                <button type="button" data-dest-pick="Kyoto, Japan" data-img="../../images/dest_kyoto.jpg" class="dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-md">Kyoto</span>
+                </button>
+                <button type="button" data-dest-pick="Munnar, Kerala" data-img="../../images/dest_munnar.jpg" class="dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-md">Munnar</span>
+                </button>
+                <button type="button" data-dest-pick="Jaipur, Rajasthan" data-img="../../images/dest_jaipur.jpg" class="dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-md">Jaipur</span>
+                </button>
+                <button type="button" data-dest-pick="Bali, Indonesia" data-img="../../images/dest_bali.jpg" class="dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-md">Bali</span>
+                </button>
+                <button type="button" data-dest-pick="Switzerland" data-img="../../images/hero_switzerland_alps.jpg" class="dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-md">Switzerland</span>
+                </button>
+              </div>
+
+              <!-- Dates & Travelers -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="depart-date" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Departure date</label>
+                  <input id="depart-date" type="date" value="2027-01-14" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="return-date" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Return date</label>
+                  <input id="return-date" type="date" value="2027-01-17" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Travelers</span>
+                  <div class="flex items-center justify-between rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-sm py-1.5">
+                    <button id="trav-minus" type="button" aria-label="Decrease travelers" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span id="trav-count" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">2</span>
+                    <button id="trav-plus" type="button" aria-label="Increase travelers" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-next-step="2" class="next-step-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container">
+                  <span data-design-text-token="label-lg">Continue to Budget &amp; Style</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: Budget & Travel Style -->
+            <div id="step-panel-2" hidden class="step-panel flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Set your budget and travel style</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Used to calibrate stay recommendations, dining, and daily pacing.</p>
+              </div>
+
+              <!-- Budget Range Slider -->
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant">
+                <div class="flex items-baseline justify-between">
+                  <label for="budget-slider" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Illustrative budget per person</label>
+                  <span id="budget-display" class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹35,000</span>
+                </div>
+                <input id="budget-slider" type="range" min="15000" max="150000" step="2500" value="35000" class="w-full accent-light-primary cursor-pointer">
+                <div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
+                  <span>₹15,000</span>
+                  <span>₹75,000</span>
+                  <span>₹1,50,000</span>
+                </div>
+              </div>
+
+              <!-- Travel Style Cards -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Travel style</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Travel style">
+                  <button type="button" data-style="Budget" aria-checked="false" class="style-card text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Budget</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Smart stays, public transit, and local eateries.</span>
+                  </button>
+
+                  <button type="button" data-style="Comfort" aria-checked="true" class="style-card text-left p-gutter-md rounded-lg border border-light-primary bg-light-primary-container transition-colors flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Comfort</span>
+                    <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Boutique stays, private transfers, unhurried pace.</span>
+                  </button>
+
+                  <button type="button" data-style="Premium" aria-checked="false" class="style-card text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Premium</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Heritage estates, curated dining, private guides.</span>
+                  </button>
+
+                  <button type="button" data-style="Luxury" aria-checked="false" class="style-card text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Luxury</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Iconic sanctuaries, bespoke access, chauffeur service.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-prev-step="1" class="prev-step-btn inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg">Back</span>
+                </button>
+                <button type="button" data-next-step="3" class="next-step-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg hover:bg-light-on-primary-container transition-colors">
+                  <span data-design-text-token="label-lg">Continue to Preferences</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: Interests, Transport & Accommodation -->
+            <div id="step-panel-3" hidden class="step-panel flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Tailor your interests and logistics</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select what draws you most so Tripora can prioritize the right stops.</p>
+              </div>
+
+              <!-- Interests -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Interests</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Travel interests">
+                  <button type="button" data-interest="Nature" aria-pressed="true" class="interest-chip rounded-full bg-light-primary-container border border-light-primary text-light-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md transition-colors">
+                    <span data-design-text-token="label-md">Nature</span>
+                  </button>
+                  <button type="button" data-interest="Food" aria-pressed="true" class="interest-chip rounded-full bg-light-primary-container border border-light-primary text-light-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md transition-colors">
+                    <span data-design-text-token="label-md">Food</span>
+                  </button>
+                  <button type="button" data-interest="Relaxation" aria-pressed="true" class="interest-chip rounded-full bg-light-primary-container border border-light-primary text-light-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md transition-colors">
+                    <span data-design-text-token="label-md">Relaxation</span>
+                  </button>
+                  <button type="button" data-interest="Adventure" aria-pressed="false" class="interest-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                    <span data-design-text-token="label-md">Adventure</span>
+                  </button>
+                  <button type="button" data-interest="Beaches" aria-pressed="false" class="interest-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                    <span data-design-text-token="label-md">Beaches</span>
+                  </button>
+                  <button type="button" data-interest="Culture" aria-pressed="false" class="interest-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                    <span data-design-text-token="label-md">Culture</span>
+                  </button>
+                  <button type="button" data-interest="Shopping" aria-pressed="false" class="interest-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+                    <span data-design-text-token="label-md">Shopping</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Transport & Accommodation Preferences -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="transport-select" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Transportation preference</label>
+                  <select id="transport-select" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>Private car / SUV</option>
+                    <option>Train + local cab</option>
+                    <option>Flight + private transfer</option>
+                    <option>Self-drive</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="stay-select" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Accommodation preference</label>
+                  <select id="stay-select" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>Heritage estate / Boutique stay</option>
+                    <option>Luxury resort</option>
+                    <option>Design hotel</option>
+                    <option>Cozy homestay</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Final Generate Action -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-prev-step="2" class="prev-step-btn inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-light-surface-container-low transition-colors self-start sm:self-auto">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg">Back</span>
+                </button>
+
+                <button id="generate-trip-btn" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">Generate My Trip</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Generated Confirmation Banner (shown after Generate My Trip) -->
+            <div id="generated-banner" hidden class="p-gutter-lg rounded-lg bg-light-primary-container border border-light-primary flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Your 3-day Coorg itinerary is ready</span>
+                <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Structured with morning, afternoon, and evening stops plus illustrative budget estimates.</span>
+              </div>
+              <a href="../landing/TriporaLanding.html#planner-showcase" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg hover:bg-light-on-primary-container shrink-0">
+                <span data-design-text-token="label-lg">View Itinerary</span>
+              </a>
+            </div>
+          </form>
+
+          <!-- Right Column: Live Trip Brief Summary Card -->
+          <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm lg:sticky lg:top-24">
+            <div class="relative aspect-[16/10] bg-light-surface-container overflow-hidden">
+              <img id="summary-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCTGk9iH8kEt6vA2CrJvoe3QmVb7F9Z53i21hok7_YNLz7ueXz8GyPfhQBGyDakl8A_VVaOR7vqnfasPVWayC7NJFPDssKYH5ThOfXX4poUvwYuxK69PqkD8utAZUjttR8n5vRvj8ySqsemeO9uK1DE9c9RoH1b39QmnfjysV62uCikRoJOYpIvy6U4n4ONf01uR7n2T57V732nTn_3AIYSsknb6eyvCBfGGUK-jMd0nVNkRe4" alt="Selected destination preview" class="w-full h-full object-cover" data-stitch-original-src="25580a1e94c0320f===../../images/dest_coorg.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm uppercase tracking-widest text-soft-sage block" data-design-text-token="label-sm">Trip Brief</span>
+                  <h2 id="summary-dest" class="font-display text-display-md-mobile text-pure-white" data-design-text-token="display-md-mobile">Coorg, Karnataka</h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">From</span>
+                  <span id="summary-origin" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Bengaluru, India</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Duration</span>
+                  <span id="summary-dates" class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">14–17 Jan · 3 days</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Party &amp; Style</span>
+                  <span id="summary-party" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2 travelers · Comfort</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Illustrative Budget</span>
+                  <span id="summary-budget" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹35,000 / person</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Focus &amp; Logistics</span>
+                <p id="summary-interests" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Nature · Food · Relaxation</p>
+                <p id="summary-logistics" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Private car / SUV · Heritage estate / Boutique stay</p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary">
+              <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M5.5 16.5C9.5 12.5 18.5 12.5 22.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M14 4.5V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <circle cx="14" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tripora</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-sm" data-design-text-token="body-md">
+            Travel beautifully. Plan intelligently. Editorial discovery and calm AI itinerary design.
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            All travel budgets and transit durations shown are illustrative planning estimates, not live booking quotes.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Platform</h3>
+          <a href="../discover/TriporaDiscover.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Discover</a>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">AI Planner</a>
+          <a href="../landing/TriporaLanding.html#collections" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">My Trips</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Destinations</h3>
+          <a href="../discover/TriporaDiscover.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Coorg &amp; Munnar</a>
+          <a href="../discover/TriporaDiscover.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Jaipur &amp; Goa</a>
+          <a href="../discover/TriporaDiscover.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Kyoto &amp; Switzerland</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Company</h3>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">About Tripora</a>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Privacy &amp; Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileMenu.hidden = isExpanded;
+      });
+    }
+
+    // Multi-step state
+    let currentStep = 1;
+    let travelers = 2;
+    let selectedStyle = 'Comfort';
+
+    const stepPanels = document.querySelectorAll('.step-panel');
+    const stepBtns = document.querySelectorAll('.step-nav-btn');
+
+    function goToStep(step) {
+      currentStep = step;
+      stepPanels.forEach((p) => {
+        p.hidden = p.id !== `step-panel-${step}`;
+      });
+      stepBtns.forEach((btn) => {
+        const s = Number(btn.getAttribute('data-step-btn'));
+        const active = s === step;
+        const completed = s < step;
+        btn.setAttribute('aria-current', active ? 'step' : 'false');
+        if (active) {
+          btn.className = 'step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors';
+        } else if (completed) {
+          btn.className = 'step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary px-gutter-md py-2 font-label text-label-md transition-colors';
+        } else {
+          btn.className = 'step-nav-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md hover:text-light-on-surface transition-colors';
+        }
+      });
+    }
+
+    // Validate Step 1 fields before advancing
+    function validateStep1() {
+      const origin = document.getElementById('origin-input');
+      const dest = document.getElementById('dest-input');
+      const originErr = document.getElementById('origin-error');
+      const destErr = document.getElementById('dest-error');
+      let valid = true;
+      if (!origin.value.trim()) {
+        originErr.hidden = false;
+        valid = false;
+      } else {
+        originErr.hidden = true;
+      }
+      if (!dest.value.trim()) {
+        destErr.hidden = false;
+        valid = false;
+      } else {
+        destErr.hidden = true;
+      }
+      return valid;
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-step-btn'));
+        if (target > 1 && !validateStep1()) return;
+        goToStep(target);
+      });
+    });
+
+    document.querySelectorAll('.next-step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = Number(btn.getAttribute('data-next-step'));
+        if (currentStep === 1 && !validateStep1()) return;
+        goToStep(next);
+      });
+    });
+
+    document.querySelectorAll('.prev-step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        goToStep(Number(btn.getAttribute('data-prev-step')));
+      });
+    });
+
+    // Live summary updates
+    const originInput = document.getElementById('origin-input');
+    const destInput = document.getElementById('dest-input');
+    const summaryOrigin = document.getElementById('summary-origin');
+    const summaryDest = document.getElementById('summary-dest');
+    const summaryCover = document.getElementById('summary-cover');
+    const summaryParty = document.getElementById('summary-party');
+    const summaryBudget = document.getElementById('summary-budget');
+    const summaryInterests = document.getElementById('summary-interests');
+    const summaryLogistics = document.getElementById('summary-logistics');
+
+    originInput.addEventListener('input', () => {
+      summaryOrigin.textContent = originInput.value.trim() || 'Origin';
+      if (originInput.value.trim()) document.getElementById('origin-error').hidden = true;
+    });
+
+    destInput.addEventListener('input', () => {
+      summaryDest.textContent = destInput.value.trim() || 'Destination';
+      if (destInput.value.trim()) document.getElementById('dest-error').hidden = true;
+    });
+
+    document.querySelectorAll('.dest-pick-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const dest = chip.getAttribute('data-dest-pick');
+        const img = chip.getAttribute('data-img');
+        destInput.value = dest;
+        summaryDest.textContent = dest;
+        if (img) summaryCover.src = img;
+        document.getElementById('dest-error').hidden = true;
+
+        document.querySelectorAll('.dest-pick-chip').forEach((c) => {
+          const active = c === chip;
+          c.className = active
+            ? 'dest-pick-chip rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary px-gutter-md py-1 font-label text-label-md transition-colors'
+            : 'dest-pick-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-1 font-label text-label-md hover:bg-light-surface-container-low transition-colors';
+        });
+      });
+    });
+
+    // Travelers stepper
+    function updatePartySummary() {
+      summaryParty.textContent = `${travelers} ${travelers === 1 ? 'traveler' : 'travelers'} · ${selectedStyle}`;
+    }
+    document.getElementById('trav-minus').addEventListener('click', () => {
+      if (travelers > 1) {
+        travelers -= 1;
+        document.getElementById('trav-count').textContent = String(travelers);
+        updatePartySummary();
+      }
+    });
+    document.getElementById('trav-plus').addEventListener('click', () => {
+      if (travelers < 12) {
+        travelers += 1;
+        document.getElementById('trav-count').textContent = String(travelers);
+        updatePartySummary();
+      }
+    });
+
+    // Budget slider
+    const budgetSlider = document.getElementById('budget-slider');
+    const budgetDisplay = document.getElementById('budget-display');
+    budgetSlider.addEventListener('input', () => {
+      const val = Number(budgetSlider.value).toLocaleString('en-IN');
+      budgetDisplay.textContent = `₹${val}`;
+      summaryBudget.textContent = `₹${val} / person`;
+    });
+
+    // Travel style cards
+    document.querySelectorAll('.style-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectedStyle = card.getAttribute('data-style');
+        document.querySelectorAll('.style-card').forEach((c) => {
+          const active = c === card;
+          c.setAttribute('aria-checked', String(active));
+          c.className = active
+            ? 'style-card text-left p-gutter-md rounded-lg border border-light-primary bg-light-primary-container transition-colors flex flex-col gap-gutter-xs'
+            : 'style-card text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors flex flex-col gap-gutter-xs';
+        });
+        updatePartySummary();
+      });
+    });
+
+    // Interests multi-select
+    document.querySelectorAll('.interest-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const pressed = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!pressed));
+        chip.className = !pressed
+          ? 'interest-chip rounded-full bg-light-primary-container border border-light-primary text-light-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md transition-colors'
+          : 'interest-chip rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors';
+        const selected = Array.from(document.querySelectorAll('.interest-chip[aria-pressed="true"]')).map((el) => el.getAttribute('data-interest'));
+        summaryInterests.textContent = selected.length ? selected.join(' · ') : 'Open to all';
+      });
+    });
+
+    // Transport & stay selects
+    const transportSelect = document.getElementById('transport-select');
+    const staySelect = document.getElementById('stay-select');
+    function updateLogistics() {
+      summaryLogistics.textContent = `${transportSelect.value} · ${staySelect.value}`;
+    }
+    transportSelect.addEventListener('change', updateLogistics);
+    staySelect.addEventListener('change', updateLogistics);
+
+    // Generate My Trip submit
+    document.getElementById('planner-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateStep1()) {
+        goToStep(1);
+        return;
+      }
+      document.getElementById('generated-banner').hidden = false;
+    });
+  </script>
+
+
+</body></html>

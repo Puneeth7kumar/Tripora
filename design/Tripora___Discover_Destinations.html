@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Destinations — Tripora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55ec9d6863b4b6d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#FAF9F6',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#171717',
+        'muted-grey': '#858585',
+        'forest-green': '#315C4C',
+        'soft-sage': '#E9EFE9',
+        'warm-sand': '#EDE7DD',
+        'success': '#234E3F',
+        'on-success': '#FFFFFF',
+        'warning': '#7A5900',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#315C4C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9EFE9',
+        'light-on-primary-container': '#083729',
+        'light-secondary': '#615E56',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE7DD',
+        'light-on-secondary-container': '#1D1B16',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-low': '#F6F0E6',
+        'light-surface-container': '#EDE7DD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-variant': '#5F5E5E',
+        'light-outline': '#8A938E',
+        'light-outline-variant': '#DCE4DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (Shell Parity with TriporaLanding) -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-[72px] flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="../landing/TriporaLanding.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M5.5 16.5C9.5 12.5 18.5 12.5 22.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M14 4.5V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <circle cx="14" cy="14" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-surface" data-design-text-token="title-lg">Tripora</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-light-primary underline underline-offset-8 decoration-2 py-1" data-design-text-token="label-lg">Discover</a>
+          <a href="../planner/TriporaPlanner.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">AI Planner</a>
+          <a href="../itinerary/TriporaItinerary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">My Trips</a>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full bg-transparent text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+          <a href="../planner/TriporaPlanner.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#top" class="py-2 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Discover</a>
+          <a href="../planner/TriporaPlanner.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">AI Planner</a>
+          <a href="../itinerary/TriporaItinerary.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">My Trips</a>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">About</a>
+          <a href="#signin" class="py-2 font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Sign in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Editorial Discovery Header & Search -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-12 pb-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-xl pb-10 border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Editorial Discovery</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Where the season calls you next
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Explore quiet hill stations, coastal sanctuaries, and cultural capitals with illustrative per-person budget estimates.
+            </p>
+          </div>
+
+          <!-- Searchbar -->
+          <div class="w-full lg:max-w-md">
+            <form id="discover-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-sm shadow-sm focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+              <input id="discover-search-input" type="search" aria-label="Search destinations" placeholder="Search Coorg, Kyoto, Amalfi..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:bg-light-on-primary-container shrink-0">
+                <span data-design-text-token="label-md">Search</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Region & Category Filter Bar -->
+        <div class="pt-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <!-- Category Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Travel categories">
+            <button type="button" data-cat="all" aria-pressed="true" class="cat-chip rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" data-cat="mountains" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Mountains</span>
+            </button>
+            <button type="button" data-cat="beaches" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Beaches</span>
+            </button>
+            <button type="button" data-cat="adventure" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Adventure</span>
+            </button>
+            <button type="button" data-cat="culture" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Culture</span>
+            </button>
+            <button type="button" data-cat="nature" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Nature</span>
+            </button>
+            <button type="button" data-cat="luxury" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+              <span data-design-text-token="label-md">Luxury</span>
+            </button>
+          </div>
+
+          <!-- Region Switcher -->
+          <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-1 self-start md:self-auto" role="group" aria-label="Region filter">
+            <button type="button" data-region="all" aria-pressed="true" class="region-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-1 font-label text-label-md shadow-sm transition-colors">
+              <span data-design-text-token="label-md">All regions</span>
+            </button>
+            <button type="button" data-region="india" aria-pressed="false" class="region-chip rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1 font-label text-label-md transition-colors">
+              <span data-design-text-token="label-md">India</span>
+            </button>
+            <button type="button" data-region="international" aria-pressed="false" class="region-chip rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1 font-label text-label-md transition-colors">
+              <span data-design-text-token="label-md">International</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Destination Spotlight -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-16">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm">
+          <div class="lg:col-span-7 min-h-[300px] lg:min-h-[400px] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTGk9iH8kEt6vA2CrJvoe3QmVb7F9Z53i21hok7_YNLz7ueXz8GyPfhQBGyDakl8A_VVaOR7vqnfasPVWayC7NJFPDssKYH5ThOfXX4poUvwYuxK69PqkD8utAZUjttR8n5vRvj8ySqsemeO9uK1DE9c9RoH1b39QmnfjysV62uCikRoJOYpIvy6U4n4ONf01uR7n2T57V732nTn_3AIYSsknb6eyvCBfGGUK-jMd0nVNkRe4" alt="Misty coffee plantations in Coorg, Karnataka" class="w-full h-full object-cover" data-stitch-original-src="25580a1e94c0320f===../../images/dest_coorg.jpg">
+          </div>
+          <div class="lg:col-span-5 p-gutter-xl md:p-10 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Featured Destination</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Oct – Mar</span>
+              </div>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface" data-design-text-token="display-md">
+                Coorg, Karnataka
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Misty coffee estates, shaded Western Ghats ridges, and unhurried Kodava hospitality—ideal for a restorative three-day escape from Bengaluru.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex items-baseline justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Illustrative 3-day budget</span>
+                <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">Est. ₹34,500</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="../landing/TriporaLanding.html#planner-showcase" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container">
+                  <span data-design-text-token="label-lg">Explore 3-day route</span>
+                </a>
+                <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="save-dest-text-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                  <span data-design-text-token="label-lg">Save</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending Now -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-10">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface" data-design-text-token="display-md">Trending this season</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Destinations travelers are planning most for upcoming winter and spring journeys.</p>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Budgets are illustrative estimates</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-region="international" data-categories="culture luxury" data-name="Kyoto Japan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnxQG5SfK-gjsWWh189PWYTJWogJY1z94tgTqxwU35tJmr16v9UIUFXT_r-wWo31UDie_Gkuq9qFwIYLJntko8Tr8AGtHV1l6FsadaxIa0WMd48J3dbmbez1OTU_YiAdhg2Wh-WdLXvqFdxXj1zuFTz1VV7Oe-ox5GQfQxr-fcb35os1Vql6n_j3wEXZgofk74hYP5DaoyjNLB78n96uxlC1jujl3xnz2BWH8kd1SQbGmRYCc" alt="Quiet wooden street in Kyoto, Japan" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="9d95f7e8dd04b65c===../../images/dest_kyoto.jpg">
+              <button type="button" aria-label="Save Kyoto" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Kyoto, Japan</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. $1,850</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Dawn temple sanctuaries, cedar ryokans, and seasonal kaiseki kitchens.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">5 days · Culture &amp; Luxury</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="culture luxury" data-name="Udaipur Rajasthan India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf9JirUnI6WufE4lACsT3p7Vgf3aj6C6ZL42dkiWu39DD2l57XJ3RdTS8F6_POmfctyL0hB7y40qNdy2__3zILKugevHFiBRAQB7VeNeV7oVBcHTADzVqT6PPXMS8yzrKmxnmLv5pIrhFIK6vZ03OZlvClT_zW6TMJZt0bcTcRhKee4sVvC4ZdSaJO-UFMKvKqRe0U0TDCywKuWwxxwnxVvAznn1OkM1sW73n4EPWb91YKu2hWUQ" alt="White marble lake palace in Udaipur at twilight" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="17d97b1a5ac657ea===../../images/dest_udaipur.jpg">
+              <button type="button" aria-label="Save Udaipur" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Udaipur, Rajasthan</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹48,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Lakeside marble palaces, quiet Aravalli viewpoints, and heritage courtyards.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">3 days · Culture &amp; Luxury</span>
+            </div>
+          </article>
+
+          <article data-region="international" data-categories="mountains nature luxury" data-name="Switzerland Alps" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-wwLsT6fH8nnJeS5xEbFaaO9CCA7qPgw-97QzxuTb9UuKOUOkxVL-2NOjqpNaLal3s_I2Ha_Xh0Cbtvp2GsH8R9JHRGH51_kvsWUo3uhoXi5yq1mvHNLjgAZcgdyWxrYAJ4O9JGcDZOhc5sWDpCp6jOlBMyMeA4NrFAgVmhPyBNgb6f495AwLFAC7odhdODGULNg3ohB-8ZUi25EOx9-OVOuVjA1VRGrQViNbbh3ZTct1ARsH8_fRNd3OcHBXWkI" alt="Swiss alpine valley and calm mirror lake" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="9f1b0e2300f52859===../../images/hero_switzerland_alps.jpg">
+              <button type="button" aria-label="Save Switzerland" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Switzerland</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. $2,650</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Scenic glacier rail journeys, alpine lakes, and timber mountain chalets.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">6 days · Mountains &amp; Nature</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Popular Indian Destinations -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs mb-10">
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface" data-design-text-token="display-md">Popular Indian destinations</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">From Western Ghats coffee hills to Himalayan valleys and heritage cities.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-region="india" data-categories="mountains nature" data-name="Coorg Karnataka India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTGk9iH8kEt6vA2CrJvoe3QmVb7F9Z53i21hok7_YNLz7ueXz8GyPfhQBGyDakl8A_VVaOR7vqnfasPVWayC7NJFPDssKYH5ThOfXX4poUvwYuxK69PqkD8utAZUjttR8n5vRvj8ySqsemeO9uK1DE9c9RoH1b39QmnfjysV62uCikRoJOYpIvy6U4n4ONf01uR7n2T57V732nTn_3AIYSsknb6eyvCBfGGUK-jMd0nVNkRe4" alt="Coffee plantations in Coorg, Karnataka" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="25580a1e94c0320f===../../images/dest_coorg.jpg">
+              <button type="button" aria-label="Save Coorg" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Coorg, Karnataka</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹34,500</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Misty coffee estates, shaded forest trails, and slow Kodava dining.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">3 days · Mountains &amp; Nature</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="mountains nature" data-name="Munnar Kerala India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVqnKRArigY-EM3tH2wZy8BN3bu-0ovWca5HFoaoMc2l6D4fLA9TcE5HeIOOaG4BodDJPMSPlEgb_2VBVsIu7vH7giKuMhhiuNm-0hXbJwYs9xAac0LxHNYAIzo5ENhNAVT4QWsrG2hQK-ItI25jrTAaI2_30MwvgjrBtMO_WJrYg0XhC23AxHm2dn4A1jds34H5DJr5magUglC4bCLlFvBjrkaq1Li_068S6bXsti788qGSs" alt="Tea plantations in Munnar, Kerala" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="487522dd3fc6a332===../../images/dest_munnar.jpg">
+              <button type="button" aria-label="Save Munnar" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Munnar, Kerala</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹28,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Sculpted tea ridges, cool mountain air, and serene shola forest drives.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">3 days · Mountains &amp; Nature</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="culture luxury" data-name="Jaipur Rajasthan India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKdgOxTevrtqPf1n1I7ZrpVl3zn0oqCtzNAjzi93Oe77OuTLVoey1LCTwQpT-abXAb7xDJELsxyfn2g8eT3f2Z0yDW0axVXFix4hRA3eqIc7XL34PTikrgfaCTSpeT-BnlxXHFV02xNQ3YjMnfOLmMFn23wgcSQgpRG7KUC8iNFIl3oYyYYg8_ZrdlA7dJf2BBpTwcdW-uNth0XmC2r4ycw_it8fYsPWr55Uh3PpIpLrjt5Hc5" alt="Sandstone courtyard in Jaipur, Rajasthan" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="81fe0c1e64831a08===../../images/dest_jaipur.jpg">
+              <button type="button" aria-label="Save Jaipur" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Jaipur, Rajasthan</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹42,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Restored heritage havelis, block-print ateliers, and golden-hour stepwells.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">4 days · Culture &amp; Luxury</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="beaches luxury" data-name="Goa India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5WG54j42ajwTfZPNIyalkp6JF6rMuvoOi7uItKHu0px2c0km6VEgAR9pKEy7JIS1Q05kFLcoIE8UcV-y0x8osa-tozrWZ552nqn18tfQzL6kjtS6TuoS6UKLApvYIx9IgOCiY_QGHub0PaRRiOSvRfzqlYgrE5boHReMbzIR3rrE6B4uXtDqU0e-bIeQSRhp11Xj45_RXyHeoF1BVYzyPQ3WkrslxeBBFUdORPJFlQA9q" alt="Calm beach in South Goa at sunset" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="6c559e68224b8f9e===../../images/dest_goa.jpg">
+              <button type="button" aria-label="Save Goa" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Goa, India</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹36,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Quiet South Goa coves, Portuguese-era bakeries, and sunset backwater sails.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">4 days · Beaches &amp; Luxury</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="adventure mountains nature" data-name="Ladakh Leh India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDL9OvsNNUJ-WgSsXaMBTLkA2NvT3quGDTie2-jqSW8xcouKHiU8M-5nreZJ69wjBMfEJSAkPzpwtCctKvcZnd9R-Q87Shr65EW3rAdxp707zkDB-9pQQRpMaG-4U4KwYxVJdN2hBBiXwwm5JOVSxjZGwt5qkPuFI_gV5rbLysixkKUybzJg79fw3CR1X9hk7OR5tmVk82eu2d8ePj9OoaIn2BnE3PPjLMuDKEbf0MNwGSKO3gX" alt="High-altitude Himalayan valley and turquoise lake in Ladakh" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="ceae2fc3e296d2d0===../../images/dest_ladakh.jpg">
+              <button type="button" aria-label="Save Ladakh" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Leh Ladakh, India</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹54,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">High-altitude passes, Pangong lake shores, and ancient cliffside monasteries.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">6 days · Adventure &amp; Mountains</span>
+            </div>
+          </article>
+
+          <article data-region="india" data-categories="culture luxury" data-name="Udaipur Lakes India" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf9JirUnI6WufE4lACsT3p7Vgf3aj6C6ZL42dkiWu39DD2l57XJ3RdTS8F6_POmfctyL0hB7y40qNdy2__3zILKugevHFiBRAQB7VeNeV7oVBcHTADzVqT6PPXMS8yzrKmxnmLv5pIrhFIK6vZ03OZlvClT_zW6TMJZt0bcTcRhKee4sVvC4ZdSaJO-UFMKvKqRe0U0TDCywKuWwxxwnxVvAznn1OkM1sW73n4EPWb91YKu2hWUQ" alt="Lake Pichola in Udaipur, Rajasthan" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="17d97b1a5ac657ea===../../images/dest_udaipur.jpg">
+              <button type="button" aria-label="Save Udaipur" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Udaipur, Rajasthan</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. ₹48,000</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Twilight boat rides on Lake Pichola and serene heritage courtyard stays.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">3 days · Culture &amp; Luxury</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- International Destinations -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs mb-10">
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface" data-design-text-token="display-md">International journeys</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Thoughtfully paced itineraries across Asia and Europe, excluding long-haul airfare.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-region="international" data-categories="beaches nature" data-name="Bali Indonesia" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiEpvyFT_ou2IXb7qIvVzt_BhduFd4PB3rWJ9SoTZuI2H8i046AVzvZQlRXUUrotGtWf4eOl0c8iPgFfD6RijTH0QtFJbQODLj9rhDmApsft1BbuB3ojWxyNV1JdIib6lzDL_w8oJrJI4aUIn7xhQFhxO9Q9W4Mimzz33CudLMaXv6qp_8FVNQ5XrOBvUxl7B19yzOLVmYr5RFdqoIL611FvQMB0-V1JWQfSUBi2ewgi10jQ" alt="Terraced rice paddies in Ubud, Bali" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="09605068d736a1bb===../../images/dest_bali.jpg">
+              <button type="button" aria-label="Save Bali" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Bali, Indonesia</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. $1,120</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Ubud jungle pavilions, quiet Uluwatu cliffs, and restorative wellness rituals.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">5 days · Beaches &amp; Nature</span>
+            </div>
+          </article>
+
+          <article data-region="international" data-categories="beaches luxury" data-name="Amalfi Coast Italy" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8jW_513bKdkCMkk6Iocxn3iw54ZHByE2WxLh6PPwWFPD62Q5rOf-mJiFakHDkVtQ8howfqKWDZCYH1hrPHS5Bgt4v8xJf3aB5hi4HjQDEmQir6I98zGzFWNMk9dcvI7Fsxmnqtx0v1WDZi7n_Mk-bfXLcBuQGnseE5Qz08OQyZ6VqOFKs6L0z5t1yn6Vp5Fp0SL07CA0lgJlVWX92cTD-ID0Ppt0S6GYlBN0HfSaKEL8Y-7s" alt="Sunlit cliffs and lemon groves on the Amalfi Coast, Italy" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="2678699f75fafbef===../../images/dest_amalfi.jpg">
+              <button type="button" aria-label="Save Amalfi Coast" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Amalfi Coast, Italy</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. $2,350</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Ravello cliffside gardens, quiet ferry crossings, and coastal trattorias.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">5 days · Beaches &amp; Luxury</span>
+            </div>
+          </article>
+
+          <article data-region="international" data-categories="culture luxury" data-name="Kyoto Temple Sanctuaries Japan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="discover-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnxQG5SfK-gjsWWh189PWYTJWogJY1z94tgTqxwU35tJmr16v9UIUFXT_r-wWo31UDie_Gkuq9qFwIYLJntko8Tr8AGtHV1l6FsadaxIa0WMd48J3dbmbez1OTU_YiAdhg2Wh-WdLXvqFdxXj1zuFTz1VV7Oe-ox5GQfQxr-fcb35os1Vql6n_j3wEXZgofk74hYP5DaoyjNLB78n96uxlC1jujl3xnz2BWH8kd1SQbGmRYCc" alt="Kyoto autumn temple path" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="9d95f7e8dd04b65c===../../images/dest_kyoto.jpg">
+              <button type="button" aria-label="Save Kyoto" class="save-dest-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Kyoto, Japan</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Est. $1,850</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Quiet cedar streets, Arashiyama dawn walks, and private tea houses.</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="label-md">5 days · Culture &amp; Luxury</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Curated Collections Strip -->
+      <section id="collections" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <a href="../landing/TriporaLanding.html#planner-showcase" class="group bg-light-primary-container border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-light-primary transition-colors h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase tracking-widest text-light-primary" data-design-text-token="label-md">Collection</span>
+              <h3 class="font-display text-display-md-mobile text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="display-md-mobile">Slow Highland Retreats</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Cool-climate escapes across Coorg, Munnar, Ladakh, and the Swiss Alps.</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-md text-light-on-primary-container" data-design-text-token="mono-md">8 destinations</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+
+          <a href="../landing/TriporaLanding.html#planner-showcase" class="group bg-light-secondary-container border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-light-primary transition-colors h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase tracking-widest text-light-on-secondary-container" data-design-text-token="label-md">Collection</span>
+              <h3 class="font-display text-display-md-mobile text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="display-md-mobile">Heritage &amp; Living Craft</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Architectural sanctuaries in Jaipur, Udaipur, and Kyoto.</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-md text-light-on-secondary-container" data-design-text-token="mono-md">11 destinations</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity with TriporaLanding) -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary">
+              <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M5.5 16.5C9.5 12.5 18.5 12.5 22.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M14 4.5V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <circle cx="14" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tripora</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-sm" data-design-text-token="body-md">
+            Travel beautifully. Plan intelligently. Editorial discovery and calm AI itinerary design.
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            All travel budgets and transit durations shown are illustrative planning estimates, not live booking quotes.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Platform</h3>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Discover</a>
+          <a href="../landing/TriporaLanding.html#planner-showcase" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">AI Planner</a>
+          <a href="#collections" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">My Trips</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Destinations</h3>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Coorg &amp; Munnar</a>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Jaipur &amp; Goa</a>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Kyoto &amp; Switzerland</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Company</h3>
+          <a href="../landing/TriporaLanding.html#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">About Tripora</a>
+          <a href="#top" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Privacy &amp; Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileMenu.hidden = isExpanded;
+      });
+    }
+
+    // Live search, category, and region filtering
+    let activeCat = 'all';
+    let activeRegion = 'all';
+    let searchQuery = '';
+
+    const cards = document.querySelectorAll('.discover-card');
+    const catChips = document.querySelectorAll('.cat-chip');
+    const regionChips = document.querySelectorAll('.region-chip');
+    const searchInput = document.getElementById('discover-search-input');
+    const searchForm = document.getElementById('discover-search-form');
+
+    function applyFilters() {
+      cards.forEach((card) => {
+        const region = card.getAttribute('data-region') || '';
+        const cats = (card.getAttribute('data-categories') || '').split(' ');
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+
+        const matchRegion = activeRegion === 'all' || region === activeRegion;
+        const matchCat = activeCat === 'all' || cats.includes(activeCat);
+        const matchQuery = !searchQuery || name.includes(searchQuery.toLowerCase());
+
+        card.hidden = !(matchRegion && matchCat && matchQuery);
+      });
+    }
+
+    catChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeCat = chip.getAttribute('data-cat') || 'all';
+        catChips.forEach((c) => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'cat-chip rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors'
+            : 'cat-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors';
+        });
+        applyFilters();
+      });
+    });
+
+    regionChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeRegion = chip.getAttribute('data-region') || 'all';
+        regionChips.forEach((c) => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'region-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-1 font-label text-label-md shadow-sm transition-colors'
+            : 'region-chip rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1 font-label text-label-md transition-colors';
+        });
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        applyFilters();
+      });
+    }
+    if (searchForm) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+    }
+
+    // Save bookmark toggles
+    document.querySelectorAll('.save-dest-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const saved = btn.getAttribute('data-saved') === 'true';
+        btn.setAttribute('data-saved', String(!saved));
+        if (icon) {
+          icon.style.fontVariationSettings = !saved ? "'FILL' 1" : "'FILL' 0";
+        }
+        btn.classList.toggle('text-light-primary', !saved);
+      });
+    });
+  </script>
+
+
+</body></html>
