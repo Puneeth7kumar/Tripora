@@ -79,7 +79,7 @@ function HighlightedText({
         seg.matched ? (
           <mark
             key={idx}
-            className="bg-transparent font-semibold text-light-primary"
+            className="bg-transparent font-semibold text-accent"
           >
             {seg.content}
           </mark>
@@ -95,7 +95,7 @@ export function LocationAutocompleteInput({
   id,
   label,
   icon,
-  iconClassName = 'text-light-on-surface-variant',
+  iconClassName = 'text-ink-muted',
   placeholder,
   value,
   selectedLocation,
@@ -241,8 +241,8 @@ export function LocationAutocompleteInput({
   const busy = isLoading || isResolving;
 
   return (
-    <div ref={containerRef} className="flex flex-col gap-gutter-xs relative">
-      <label htmlFor={id} className="font-label text-label-md text-light-on-surface">
+    <div ref={containerRef} className="flex flex-col gap-1.5 relative">
+      <label htmlFor={id} className="font-label text-label-md text-ink">
         {label}
       </label>
 
@@ -287,14 +287,14 @@ export function LocationAutocompleteInput({
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`w-full rounded-DEFAULT border bg-light-surface pl-10 pr-10 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors disabled:opacity-60 ${
-            error ? 'border-light-error' : 'border-light-outline-variant'
+          className={`w-full min-h-[42px] rounded-DEFAULT border bg-surface pl-10 pr-10 py-2 font-body text-body-md text-ink placeholder:text-ink-muted/80 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all duration-state-change ease-state-change disabled:opacity-55 ${
+            error ? 'border-status-danger' : 'border-hairline hover:border-border-strong'
           }`}
         />
 
         {busy ? (
           <span
-            className="material-symbols-outlined text-[18px] text-light-primary animate-spin absolute right-3 pointer-events-none"
+            className="material-symbols-outlined text-[18px] text-accent animate-spin absolute right-3 pointer-events-none"
             aria-hidden="true"
           >
             progress_activity
@@ -312,7 +312,7 @@ export function LocationAutocompleteInput({
               setHasBlurred(false);
               inputRef.current?.focus();
             }}
-            className="absolute right-2 w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors cursor-pointer"
+            className="absolute right-2 w-7 h-7 rounded-full flex items-center justify-center text-ink-secondary hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               close
@@ -325,18 +325,18 @@ export function LocationAutocompleteInput({
             id={listboxId}
             role="listbox"
             aria-label={`${label} suggestions`}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-lg overflow-hidden"
+            className="animate-tripora-pop-in absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-surface border border-hairline rounded-xl shadow-lg overflow-hidden"
           >
             {isApiUnavailable ? (
-              <div className="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">
+              <div className="px-4 py-3 font-body text-body-sm text-ink-secondary">
                 {!isApiConfigured
                   ? 'Google Places search is not configured yet. Please enable Google Maps in Secrets.'
                   : 'Google Places search is temporarily unavailable.'}
               </div>
             ) : !isApiReady ? (
-              <div className="px-gutter-md py-3 flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+              <div className="px-4 py-3 flex items-center gap-2 font-body text-body-sm text-ink-secondary">
                 <span
-                  className="material-symbols-outlined text-[16px] text-light-primary animate-spin shrink-0"
+                  className="material-symbols-outlined text-[16px] text-accent animate-spin shrink-0"
                   aria-hidden="true"
                 >
                   progress_activity
@@ -344,21 +344,21 @@ export function LocationAutocompleteInput({
                 <span>Loading location search...</span>
               </div>
             ) : apiError ? (
-              <div className="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
-                <span className="font-body text-body-sm text-light-error">{apiError}</span>
+              <div className="px-4 py-3 flex items-center justify-between gap-2">
+                <span className="font-body text-body-sm text-status-danger">{apiError}</span>
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={retry}
-                  className="font-label text-label-md text-light-primary hover:underline shrink-0 cursor-pointer"
+                  className="font-label text-label-md text-accent hover:underline shrink-0 cursor-pointer"
                 >
                   Retry
                 </button>
               </div>
             ) : isResolving ? (
-              <div className="px-gutter-md py-3 flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+              <div className="px-4 py-3 flex items-center gap-2 font-body text-body-sm text-ink-secondary">
                 <span
-                  className="material-symbols-outlined text-[16px] text-light-primary animate-spin shrink-0"
+                  className="material-symbols-outlined text-[16px] text-accent animate-spin shrink-0"
                   aria-hidden="true"
                 >
                   progress_activity
@@ -366,9 +366,9 @@ export function LocationAutocompleteInput({
                 <span>Confirming location details...</span>
               </div>
             ) : isLoading && suggestions.length === 0 ? (
-              <div className="px-gutter-md py-3 flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+              <div className="px-4 py-3 flex items-center gap-2 font-body text-body-sm text-ink-secondary">
                 <span
-                  className="material-symbols-outlined text-[16px] text-light-primary animate-spin shrink-0"
+                  className="material-symbols-outlined text-[16px] text-accent animate-spin shrink-0"
                   aria-hidden="true"
                 >
                   progress_activity
@@ -376,11 +376,11 @@ export function LocationAutocompleteInput({
                 <span>Searching worldwide locations...</span>
               </div>
             ) : suggestions.length === 0 && hasSearched ? (
-              <div className="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">
+              <div className="px-4 py-3 font-body text-body-sm text-ink-secondary">
                 No matching locations found. Try another city, state, country, or airport.
               </div>
             ) : (
-              <ul className="max-h-72 overflow-y-auto overscroll-contain divide-y divide-light-outline-variant/50 py-1">
+              <ul className="max-h-72 overflow-y-auto overscroll-contain divide-y divide-hairline/70 py-1">
                 {suggestions.map((suggestion, idx) => {
                   const pred = suggestion.placePrediction;
                   if (!pred) return null;
@@ -402,22 +402,20 @@ export function LocationAutocompleteInput({
                       onClick={() => {
                         void handleChooseSuggestion(suggestion);
                       }}
-                      className={`min-h-[48px] px-3.5 py-2.5 flex items-start gap-2.5 cursor-pointer transition-colors ${
-                        isActive
-                          ? 'bg-light-primary-container/65'
-                          : 'hover:bg-light-surface-container-low'
+                      className={`min-h-[48px] px-3.5 py-2.5 flex items-start gap-2.5 cursor-pointer transition-colors duration-state-change ${
+                        isActive ? 'bg-accent-soft/75' : 'hover:bg-subtle'
                       }`}
                     >
                       <span
                         className={`material-symbols-outlined text-[18px] mt-0.5 shrink-0 ${
-                          isActive ? 'text-light-primary' : 'text-light-on-surface-variant'
+                          isActive ? 'text-accent' : 'text-ink-muted'
                         }`}
                         aria-hidden="true"
                       >
                         location_on
                       </span>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-body text-body-md font-medium text-light-on-surface leading-snug break-words">
+                        <span className="font-body text-body-md font-medium text-ink leading-snug break-words">
                           <HighlightedText
                             text={mainText}
                             matches={pred.mainText?.matches}
@@ -425,7 +423,7 @@ export function LocationAutocompleteInput({
                           />
                         </span>
                         {secondaryText && (
-                          <span className="font-body text-body-sm text-light-on-surface-variant leading-snug break-words">
+                          <span className="font-body text-body-sm text-ink-secondary leading-snug break-words">
                             {secondaryText}
                           </span>
                         )}
@@ -439,9 +437,9 @@ export function LocationAutocompleteInput({
         )}
       </div>
 
-      {error && <p className="font-body text-body-sm text-light-error">{error}</p>}
+      {error && <p className="font-body text-body-sm text-status-danger">{error}</p>}
       {needsConfirmationHint && (
-        <p className="font-body text-body-sm text-light-on-surface-variant">
+        <p className="font-body text-body-sm text-ink-secondary">
           Choose a matching place from the dropdown to confirm.
         </p>
       )}

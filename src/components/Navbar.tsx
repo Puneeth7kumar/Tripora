@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { TriporaView } from '../types/tripora';
+import { Button, IconButton, ThemeSwitcher } from './ui';
 
 interface NavbarProps {
   activeView: TriporaView;
@@ -8,6 +9,17 @@ interface NavbarProps {
   onOpenSignIn: () => void;
   savedTripsCount: number;
 }
+
+const NAV_ITEMS: Array<{
+  view: TriporaView;
+  label: string;
+  hash?: string;
+}> = [
+  { view: 'discover', label: 'Discover' },
+  { view: 'explore', label: 'Explore Trips' },
+  { view: 'planner', label: 'AI Planner' },
+  { view: 'itinerary', label: 'My Trips' },
+];
 
 export function Navbar({
   activeView,
@@ -24,184 +36,180 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-[72px] flex items-center justify-between gap-gutter-lg">
-        {/* Brand Mark */}
+    <header className="sticky top-0 z-40 bg-canvas/82 backdrop-blur-2xl border-b border-hairline/80 transition-colors duration-200">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
+        {/* Zone 1: Editorial Brand Mark */}
         <button
           type="button"
           onClick={() => handleNav('landing')}
-          className="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+          className="group inline-flex items-center gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-md py-1 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <svg
-            width="26"
-            height="26"
+            width="28"
+            height="28"
             viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
-            className="text-light-primary shrink-0"
+            className="text-accent shrink-0 transition-transform duration-300 ease-state-change group-hover:rotate-12"
           >
-            <circle cx="14" cy="14" r="12" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="14" cy="14" r="11.5" stroke="currentColor" strokeWidth="1.4" />
             <path
-              d="M5.5 16.5C9.5 12.5 18.5 12.5 22.5 16.5"
+              d="M6.2 16.5C10 12.6 18 12.6 21.8 16.5"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.4"
               strokeLinecap="round"
             />
-            <path d="M14 4.5V11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="14" cy="14" r="2" fill="currentColor" />
+            <path d="M14 4.8V11.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            <circle cx="14" cy="14" r="2.1" fill="currentColor" />
           </svg>
-          <span className="font-headline text-title-lg tracking-tight text-light-on-surface">
+          <span className="font-display text-[22px] font-medium tracking-[-0.02em] text-ink">
             Tripora
           </span>
         </button>
 
-        {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-gutter-xl">
-          <button
-            type="button"
-            onClick={() => handleNav('discover')}
-            aria-current={activeView === 'discover' ? 'page' : undefined}
-            className={`font-label text-label-lg transition-colors duration-state-change py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'discover'
-                ? 'text-light-primary underline underline-offset-8 decoration-2'
-                : 'text-light-on-surface-variant hover:text-light-on-surface'
-            }`}
-          >
-            Discover
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('explore')}
-            aria-current={activeView === 'explore' ? 'page' : undefined}
-            className={`font-label text-label-lg transition-colors duration-state-change py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'explore'
-                ? 'text-light-primary underline underline-offset-8 decoration-2'
-                : 'text-light-on-surface-variant hover:text-light-on-surface'
-            }`}
-          >
-            Explore Trips
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('planner')}
-            aria-current={activeView === 'planner' ? 'page' : undefined}
-            className={`font-label text-label-lg transition-colors duration-state-change py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'planner'
-                ? 'text-light-primary underline underline-offset-8 decoration-2'
-                : 'text-light-on-surface-variant hover:text-light-on-surface'
-            }`}
-          >
-            AI Planner
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('itinerary')}
-            aria-current={activeView === 'itinerary' ? 'page' : undefined}
-            className={`font-label text-label-lg transition-colors duration-state-change py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'itinerary'
-                ? 'text-light-primary underline underline-offset-8 decoration-2'
-                : 'text-light-on-surface-variant hover:text-light-on-surface'
-            }`}
-          >
-            My Trips
-          </button>
+        {/* Zone 2: Refined Navigation Links */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-8 lg:gap-10">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeView === item.view;
+            return (
+              <button
+                key={item.view}
+                type="button"
+                onClick={() => handleNav(item.view, item.hash)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative font-label text-[14px] py-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${
+                  isActive ? 'text-ink font-semibold' : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-accent transition-all duration-200 ${
+                    isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
+              </button>
+            );
+          })}
           <button
             type="button"
             onClick={() => handleNav('landing', 'how-it-works')}
-            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1 whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-label text-[14px] text-ink-secondary hover:text-ink transition-colors duration-state-change py-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
           >
-            About
+            Philosophy
           </button>
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-gutter-sm shrink-0">
-          <button
-            type="button"
+        {/* Zone 3: Theme Switcher, Profile Access & Primary CTA */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="hidden sm:flex">
+            <ThemeSwitcher variant="dropdown" />
+          </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={onOpenSignIn}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-transparent text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex"
+            leftIcon={
+              travelerName ? (
+                <span
+                  aria-hidden="true"
+                  className="w-5 h-5 rounded-full bg-accent-soft text-accent-soft-ink font-label text-[11px] font-semibold inline-flex items-center justify-center uppercase"
+                >
+                  {travelerName.charAt(0)}
+                </span>
+              ) : (
+                <span className="material-symbols-outlined text-[17px] text-ink-secondary" aria-hidden="true">
+                  person
+                </span>
+              )
+            }
           >
-            <span>{travelerName ? travelerName : 'Sign in'}</span>
-          </button>
-          <button
-            type="button"
+            {travelerName ? travelerName : 'Sign in'}
+          </Button>
+
+          <Button
+            variant="primary"
+            size="md"
             onClick={() => handleNav('planner')}
-            className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-5"
           >
-            <span>Get Started</span>
-          </button>
-          <button
+            Plan Journey
+          </Button>
+
+          <IconButton
             id="mobile-menu-btn"
-            type="button"
-            aria-label="Open navigation menu"
+            variant="outline"
+            size="md"
+            label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer"
+            className="md:hidden"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
-          </button>
+          </IconButton>
         </div>
       </div>
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
-          <nav aria-label="Mobile" className="flex flex-col gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => handleNav('discover')}
-              className={`py-2 text-left font-label text-label-lg ${
-                activeView === 'discover' ? 'text-light-primary' : 'text-light-on-surface'
-              }`}
-            >
-              Discover
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('explore')}
-              className={`py-2 text-left font-label text-label-lg ${
-                activeView === 'explore' ? 'text-light-primary' : 'text-light-on-surface'
-              }`}
-            >
-              Explore Trips
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('planner')}
-              className={`py-2 text-left font-label text-label-lg ${
-                activeView === 'planner' ? 'text-light-primary' : 'text-light-on-surface'
-              }`}
-            >
-              AI Planner
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('itinerary')}
-              className={`py-2 text-left font-label text-label-lg ${
-                activeView === 'itinerary' ? 'text-light-primary' : 'text-light-on-surface'
-              }`}
-            >
-              My Trips{savedTripsCount > 0 ? ` (${savedTripsCount})` : ''}
-            </button>
+        <div className="animate-tripora-pop-in md:hidden border-t border-hairline bg-surface/95 backdrop-blur-2xl px-4 py-5 shadow-lg">
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeView === item.view;
+              return (
+                <button
+                  key={item.view}
+                  type="button"
+                  onClick={() => handleNav(item.view, item.hash)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-left font-label text-label-lg transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-accent-soft text-accent-soft-ink font-semibold'
+                      : 'text-ink hover:bg-subtle'
+                  }`}
+                >
+                  <span>
+                    {item.label}
+                    {item.view === 'itinerary' && savedTripsCount > 0
+                      ? ` (${savedTripsCount})`
+                      : ''}
+                  </span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+
             <button
               type="button"
               onClick={() => handleNav('landing', 'how-it-works')}
-              className="py-2 text-left font-label text-label-lg text-light-on-surface"
+              className="px-3.5 py-2.5 rounded-DEFAULT text-left font-label text-label-lg text-ink hover:bg-subtle transition-colors cursor-pointer"
             >
-              About
+              Philosophy
             </button>
+
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenSignIn();
               }}
-              className="py-2 text-left font-label text-label-lg text-light-primary"
+              className="px-3.5 py-2.5 rounded-DEFAULT text-left font-label text-label-lg text-accent hover:bg-subtle transition-colors cursor-pointer"
             >
               {travelerName ? `Signed in as ${travelerName}` : 'Sign in'}
             </button>
+
+            <div className="mt-3 pt-4 border-t border-hairline flex flex-col gap-2">
+              <span className="px-1 font-label text-label-sm uppercase tracking-wider text-ink-muted">
+                Appearance
+              </span>
+              <ThemeSwitcher variant="segmented" />
+            </div>
           </nav>
         </div>
       )}

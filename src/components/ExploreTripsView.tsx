@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { useMapsLibrary } from '@vis.gl/react-google-maps';
+import exploreHighwayImg from '../assets/images/explore_scenic_coastal_highway_1797826620674.jpg';
+import heroFjordImg from '../assets/images/hero_alpine_fjord_sunrise_1797826620598.jpg';
 import {
   discoverExploreDestinations,
   loadDestinationTripDetails,
@@ -14,6 +16,8 @@ import type {
 import { ExploreDiscoveryForm, type ExploreFormDraft } from './ExploreDiscoveryForm';
 import { ExploreResultsGrid } from './ExploreResultsGrid';
 import { ExploreTripDetails } from './ExploreTripDetails';
+import { SafeImage } from './SafeImage';
+import { AlertBanner } from './ui';
 
 interface ExploreTripsViewProps {
   savedPlaceIds: string[];
@@ -209,19 +213,74 @@ export function ExploreTripsView({
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-10 md:py-16 flex flex-col gap-gutter-xl">
+    <section className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-8 md:pt-12 pb-16 md:pb-24 flex flex-col gap-10 md:gap-12">
       {/* Editorial Hero Header */}
-      <div className="flex flex-col gap-gutter-xs max-w-3xl pb-8 border-b border-light-outline-variant">
-        <span className="font-label text-label-md uppercase tracking-widest text-light-primary">
-          Tripora Explore
-        </span>
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-          Your next adventure is closer than you think.
-        </h1>
-        <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-          Discover incredible places, plan memorable journeys and make every travel day count.
-        </p>
-      </div>
+      {!selectedDetails ? (
+        <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 md:pb-10 border-b border-hairline">
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-6 h-px bg-accent" aria-hidden="true" />
+              <span className="font-label text-label-sm uppercase tracking-[0.18em] text-accent">
+                Tripora Explore
+              </span>
+            </div>
+            <h1 className="font-display text-[34px] leading-[40px] sm:text-[46px] sm:leading-[52px] tracking-[-0.025em] text-ink text-balance">
+              Your next adventure is closer than you think.
+            </h1>
+            <p className="font-body text-body-lg text-ink-secondary text-pretty max-w-2xl">
+              Discover verified one-day and weekend road trips from your doorstep—built with real road drive times, Google Places opening-hour checks, and an editable fuel &amp; toll calculator.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-label text-label-sm text-ink-muted">
+              <span>Google Routes matrices</span>
+              <span aria-hidden="true">·</span>
+              <span>Live Places opening hours</span>
+              <span aria-hidden="true">·</span>
+              <span>Fuel, toll &amp; stay cost planner</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-muted shadow-md aspect-[16/9] lg:aspect-[16/10]">
+            <SafeImage
+              src={exploreHighwayImg}
+              alt="Scenic coastal mountain highway overlooking turquoise sea at golden hour"
+              fallbackLabel="Scenic Road Trips"
+              fallbackSrc={heroFjordImg}
+              loading="eager"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/75 via-[#080D0B]/15 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+              <div>
+                <span className="font-label text-[11px] uppercase tracking-[0.14em] text-soft-sage block">
+                  Road-Trip Intelligence
+                </span>
+                <span className="font-display text-[20px] leading-[26px] text-pure-white">
+                  Same-day to 7-day escapes
+                </span>
+              </div>
+              <span className="font-mono text-[12px] text-pure-white/85 shrink-0">
+                Door-to-door
+              </span>
+            </div>
+          </div>
+        </header>
+      ) : (
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
+          <div className="flex flex-col gap-1.5">
+            <div className="inline-flex items-center gap-2.5 font-label text-label-sm uppercase tracking-[0.16em] text-accent">
+              <span>Tripora Explore</span>
+              <span aria-hidden="true">·</span>
+              <span>Route Dossier</span>
+            </div>
+            <h1 className="font-display text-[28px] leading-[34px] sm:text-[34px] sm:leading-[40px] tracking-[-0.02em] text-ink">
+              Interactive Route &amp; Cost Blueprint
+            </h1>
+          </div>
+          <p className="font-body text-body-sm text-ink-secondary">
+            Reorder stops, add en-route detours, or adjust fuel &amp; stay costs in real time.
+          </p>
+        </header>
+      )}
 
       {/* Switch between Trip Details view and Discovery + Results view */}
       {selectedDetails && activeRequest ? (
@@ -251,12 +310,9 @@ export function ExploreTripsView({
           />
 
           {detailsError && (
-            <div
-              role="alert"
-              className="p-gutter-md rounded-lg bg-light-error/10 border border-light-error text-light-error font-body text-body-sm"
-            >
+            <AlertBanner tone="danger" className="rounded-xl justify-start">
               {detailsError}
-            </div>
+            </AlertBanner>
           )}
 
           <div ref={resultsRef}>
@@ -269,6 +325,23 @@ export function ExploreTripsView({
                 onToggleSave={(cand) => onToggleSavePlaceId(cand.placeId)}
                 onOpenDetails={(cand) => void handleOpenDetails(cand)}
               />
+            )}
+
+            {activeRequest && results.length === 0 && !isDiscovering && !discoverError && (
+              <div className="bg-surface border border-hairline rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-xs">
+                <span
+                  className="material-symbols-outlined text-[28px] text-accent"
+                  aria-hidden="true"
+                >
+                  travel_explore
+                </span>
+                <h2 className="font-display text-[24px] leading-[30px] text-ink">
+                  No matching road trips found
+                </h2>
+                <p className="font-body text-body-md text-ink-secondary max-w-md">
+                  Try widening your trip duration, enabling flexible budget range, or adding a few more interests above.
+                </p>
+              </div>
             )}
           </div>
         </>

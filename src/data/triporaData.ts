@@ -1,30 +1,30 @@
 import type { DestinationItem, TripItinerary } from '../types/tripora';
+import amalfiImg from '../assets/images/destinations/amalfi.jpg';
+import baliImg from '../assets/images/destinations/bali.jpg';
+import coorgEstateImg from '../assets/images/destinations/coorg-estate.jpg';
+import coorgFallsImg from '../assets/images/destinations/coorg-falls.jpg';
+import coorgImg from '../assets/images/destinations/coorg.jpg';
+import goaImg from '../assets/images/destinations/goa.jpg';
+import jaipurImg from '../assets/images/destinations/jaipur.jpg';
+import kyotoImg from '../assets/images/destinations/kyoto.jpg';
+import ladakhImg from '../assets/images/destinations/ladakh.jpg';
+import munnarImg from '../assets/images/destinations/munnar.jpg';
+import switzerlandImg from '../assets/images/destinations/switzerland.jpg';
+import udaipurImg from '../assets/images/destinations/udaipur.jpg';
 
 export const TRIPORA_IMAGES = {
-  heroSwitzerland:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC-wwLsT6fH8nnJeS5xEbFaaO9CCA7qPgw-97QzxuTb9UuKOUOkxVL-2NOjqpNaLal3s_I2Ha_Xh0Cbtvp2GsH8R9JHRGH51_kvsWUo3uhoXi5yq1mvHNLjgAZcgdyWxrYAJ4O9JGcDZOhc5sWDpCp6jOlBMyMeA4NrFAgVmhPyBNgb6f495AwLFAC7odhdODGULNg3ohB-8ZUi25EOx9-OVOuVjA1VRGrQViNbbh3ZTct1ARsH8_fRNd3OcHBXWkI',
-  munnar:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAVqnKRArigY-EM3tH2wZy8BN3bu-0ovWca5HFoaoMc2l6D4fLA9TcE5HeIOOaG4BodDJPMSPlEgb_2VBVsIu7vH7giKuMhhiuNm-0hXbJwYs9xAac0LxHNYAIzo5ENhNAVT4QWsrG2hQK-ItI25jrTAaI2_30MwvgjrBtMO_WJrYg0XhC23AxHm2dn4A1jds34H5DJr5magUglC4bCLlFvBjrkaq1Li_068S6bXsti788qGSs',
-  coorg:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCTGk9iH8kEt6vA2CrJvoe3QmVb7F9Z53i21hok7_YNLz7ueXz8GyPfhQBGyDakl8A_VVaOR7vqnfasPVWayC7NJFPDssKYH5ThOfXX4poUvwYuxK69PqkD8utAZUjttR8n5vRvj8ySqsemeO9uK1DE9c9RoH1b39QmnfjysV62uCikRoJOYpIvy6U4n4ONf01uR7n2T57V732nTn_3AIYSsknb6eyvCBfGGUK-jMd0nVNkRe4',
-  kyoto:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBnxQG5SfK-gjsWWh189PWYTJWogJY1z94tgTqxwU35tJmr16v9UIUFXT_r-wWo31UDie_Gkuq9qFwIYLJntko8Tr8AGtHV1l6FsadaxIa0WMd48J3dbmbez1OTU_YiAdhg2Wh-WdLXvqFdxXj1zuFTz1VV7Oe-ox5GQfQxr-fcb35os1Vql6n_j3wEXZgofk74hYP5DaoyjNLB78n96uxlC1jujl3xnz2BWH8kd1SQbGmRYCc',
-  bali:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBiEpvyFT_ou2IXb7qIvVzt_BhduFd4PB3rWJ9SoTZuI2H8i046AVzvZQlRXUUrotGtWf4eOl0c8iPgFfD6RijTH0QtFJbQODLj9rhDmApsft1BbuB3ojWxyNV1JdIib6lzDL_w8oJrJI4aUIn7xhQFhxO9Q9W4Mimzz33CudLMaXv6qp_8FVNQ5XrOBvUxl7B19yzOLVmYr5RFdqoIL611FvQMB0-V1JWQfSUBi2ewgi10jQ',
-  jaipur:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBKdgOxTevrtqPf1n1I7ZrpVl3zn0oqCtzNAjzi93Oe77OuTLVoey1LCTwQpT-abXAb7xDJELsxyfn2g8eT3f2Z0yDW0axVXFix4hRA3eqIc7XL34PTikrgfaCTSpeT-BnlxXHFV02xNQ3YjMnfOLmMFn23wgcSQgpRG7KUC8iNFIl3oYyYYg8_ZrdlA7dJf2BBpTwcdW-uNth0XmC2r4ycw_it8fYsPWr55Uh3PpIpLrjt5Hc5',
-  goa:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD5WG54j42ajwTfZPNIyalkp6JF6rMuvoOi7uItKHu0px2c0km6VEgAR9pKEy7JIS1Q05kFLcoIE8UcV-y0x8osa-tozrWZ552nqn18tfQzL6kjtS6TuoS6UKLApvYIx9IgOCiY_QGHub0PaRRiOSvRfzqlYgrE5boHReMbzIR3rrE6B4uXtDqU0e-bIeQSRhp11Xj45_RXyHeoF1BVYzyPQ3WkrslxeBBFUdORPJFlQA9q',
-  udaipur:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDf9JirUnI6WufE4lACsT3p7Vgf3aj6C6ZL42dkiWu39DD2l57XJ3RdTS8F6_POmfctyL0hB7y40qNdy2__3zILKugevHFiBRAQB7VeNeV7oVBcHTADzVqT6PPXMS8yzrKmxnmLv5pIrhFIK6vZ03OZlvClT_zW6TMJZt0bcTcRhKee4sVvC4ZdSaJO-UFMKvKqRe0U0TDCywKuWwxxwnxVvAznn1OkM1sW73n4EPWb91YKu2hWUQ',
-  ladakh:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDL9OvsNNUJ-WgSsXaMBTLkA2NvT3quGDTie2-jqSW8xcouKHiU8M-5nreZJ69wjBMfEJSAkPzpwtCctKvcZnd9R-Q87Shr65EW3rAdxp707zkDB-9pQQRpMaG-4U4KwYxVJdN2hBBiXwwm5JOVSxjZGwt5qkPuFI_gV5rbLysixkKUybzJg79fw3CR1X9hk7OR5tmVk82eu2d8ePj9OoaIn2BnE3PPjLMuDKEbf0MNwGSKO3gX',
-  amalfi:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB8jW_513bKdkCMkk6Iocxn3iw54ZHByE2WxLh6PPwWFPD62Q5rOf-mJiFakHDkVtQ8howfqKWDZCYH1hrPHS5Bgt4v8xJf3aB5hi4HjQDEmQir6I98zGzFWNMk9dcvI7Fsxmnqtx0v1WDZi7n_Mk-bfXLcBuQGnseE5Qz08OQyZ6VqOFKs6L0z5t1yn6Vp5Fp0SL07CA0lgJlVWX92cTD-ID0Ppt0S6GYlBN0HfSaKEL8Y-7s',
-  coorgEstateStay:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBYvYZ8gGtFlS45o1ii3VlWpY53lEHws_VHuLID8YClCVY_GLuI6CmDqk43SkWQJPTs98HW3MZwVPH06_f9elKLkPUtLjOb1lqpAT7gmibBLAeiE-gBghSc_crxACwIfUbZcZQSIJ76xg1eTe7H0KDfI6ejjGjUSXVgLaaqv4aDmtm4fU9c0ybUN04D5nfxJgJg_Z68IeSSQI6mJG7Du729JcKrMogfz4wMeeJ2EIXLnButJ1PcZtq-5dFSpg',
-  coorgFalls:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCRxtxsBdccK9jd9zlGSAMVnq_9sB1hP76kQwV5IMKUMwFZL-FKxNY0U0B-dQ5O5VeGsu6dLYanmJWo9wzimqEGg_pOTd31m3YVfxxv614xdJaErs6m9_4gYcc3zJuro7tWXzmdufPYGDp1kgxNXhpjMvEKE0cs0B4XSuUxXaO9d9IVrnzzW6clclpTvdbcaq-JfkxJUV9gCXo2DosVHUHxKLssFTkUe5pVWuWh5QAXYfjjOKMN',
+  heroSwitzerland: switzerlandImg,
+  munnar: munnarImg,
+  coorg: coorgImg,
+  kyoto: kyotoImg,
+  bali: baliImg,
+  jaipur: jaipurImg,
+  goa: goaImg,
+  udaipur: udaipurImg,
+  ladakh: ladakhImg,
+  amalfi: amalfiImg,
+  coorgEstateStay: coorgEstateImg,
+  coorgFalls: coorgFallsImg,
 };
 
 export const LANDING_POPULAR_DESTINATIONS: DestinationItem[] = [
@@ -87,7 +87,7 @@ export const LANDING_POPULAR_DESTINATIONS: DestinationItem[] = [
     budgetNumeric: 1120,
     description: 'Ubud jungle pavilions, quiet Uluwatu cliffs, and restorative wellness rituals.',
     image: TRIPORA_IMAGES.bali,
-    imageAlt: 'Terraced rice paddies and pavilion in Ubud, Bali',
+    imageAlt: 'Clifftop temple overlooking turquoise ocean waves in Uluwatu, Bali',
   },
   {
     id: 'jaipur',
@@ -513,7 +513,7 @@ export function resolveDestinationImage(destinationName: string): { image: strin
     return { image: TRIPORA_IMAGES.munnar, alt: 'Rolling emerald tea plantations in Munnar, Kerala' };
   }
   if (lower.includes('bali') || lower.includes('indonesia')) {
-    return { image: TRIPORA_IMAGES.bali, alt: 'Terraced rice paddies and pavilion in Ubud, Bali' };
+    return { image: TRIPORA_IMAGES.bali, alt: 'Clifftop temple overlooking turquoise ocean waves in Uluwatu, Bali' };
   }
   if (lower.includes('jaipur') || lower.includes('rajasthan')) {
     return { image: TRIPORA_IMAGES.jaipur, alt: 'Sandstone courtyard and carved arches in Jaipur, Rajasthan' };

@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { APIProvider } from '@vis.gl/react-google-maps';
+import { ThemeProvider } from './context/ThemeContext';
 import { Footer } from './components/Footer';
 import { ItineraryView } from './components/ItineraryView';
 import { LandingView } from './components/LandingView';
@@ -13,6 +14,7 @@ import { PlannerView } from './components/PlannerView';
 import { DiscoverView } from './components/DiscoverView';
 import { ExploreTripsView } from './components/ExploreTripsView';
 import { SignInModal } from './components/SignInModal';
+import { AlertBanner } from './components/ui';
 import { DEFAULT_COORG_ITINERARY, TRIPORA_IMAGES } from './data/triporaData';
 import type { PlannerDraft, TripItinerary, TriporaView } from './types/tripora';
 
@@ -256,22 +258,25 @@ export default function App() {
   };
 
   const appShell = (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink font-body transition-colors duration-200">
       {gmpQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <AlertBanner
+          tone="warning"
+          className="border-x-0 border-t-0 sticky top-0 z-50 text-center"
+        >
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
+              className="underline font-semibold hover:opacity-80"
             >
               maps developer site
             </a>{' '}
             for instructions to update your account.
           </span>
-        </div>
+        </AlertBanner>
       )}
 
       <Navbar
@@ -282,7 +287,7 @@ export default function App() {
         savedTripsCount={savedTrips.length}
       />
 
-      <main id="top" className="flex-1">
+      <main id="top" key={activeView} className="flex-1 animate-tripora-fade-up">
         {activeView === 'landing' && (
           <LandingView
             savedDestinationIds={savedDestinationIds}
@@ -345,11 +350,15 @@ export default function App() {
     </div>
   );
 
-  return GOOGLE_MAPS_API_KEY ? (
-    <APIProvider apiKey={GOOGLE_MAPS_API_KEY} language="en">
-      {appShell}
-    </APIProvider>
-  ) : (
-    appShell
+  return (
+    <ThemeProvider>
+      {GOOGLE_MAPS_API_KEY ? (
+        <APIProvider apiKey={GOOGLE_MAPS_API_KEY} language="en">
+          {appShell}
+        </APIProvider>
+      ) : (
+        appShell
+      )}
+    </ThemeProvider>
   );
 }

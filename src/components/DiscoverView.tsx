@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import heroFjordImg from '../assets/images/hero_alpine_fjord_sunrise_1797826620598.jpg';
 import {
   DISCOVER_INDIAN_DESTINATIONS,
   DISCOVER_INTERNATIONAL_DESTINATIONS,
@@ -7,6 +8,7 @@ import {
 } from '../data/triporaData';
 import type { DestinationItem, PlannerDraft } from '../types/tripora';
 import { SafeImage } from './SafeImage';
+import { Button, SegmentedControl } from './ui';
 
 interface DiscoverViewProps {
   initialCategory?: string;
@@ -17,12 +19,21 @@ interface DiscoverViewProps {
   onOpenSampleItinerary: () => void;
 }
 
-const CATEGORIES = ['all', 'mountains', 'beaches', 'adventure', 'culture', 'nature', 'luxury'] as const;
-const REGIONS = [
-  { id: 'all', label: 'All regions' },
-  { id: 'india', label: 'India' },
-  { id: 'international', label: 'International' },
+const CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'mountains', label: 'Mountains' },
+  { id: 'beaches', label: 'Beaches' },
+  { id: 'adventure', label: 'Adventure' },
+  { id: 'culture', label: 'Culture' },
+  { id: 'nature', label: 'Nature' },
+  { id: 'luxury', label: 'Luxury' },
 ] as const;
+
+const REGION_OPTIONS: Array<{ value: 'all' | 'india' | 'international'; label: string }> = [
+  { value: 'all', label: 'All regions' },
+  { value: 'india', label: 'India' },
+  { value: 'international', label: 'International' },
+];
 
 export function DiscoverView({
   initialCategory = 'all',
@@ -44,15 +55,16 @@ export function DiscoverView({
     setSearchInput(initialSearch);
   }, [initialSearch]);
 
+  const trimmedQuery = searchInput.trim().toLowerCase();
+
   const filterItem = (item: DestinationItem) => {
     const matchRegion = activeRegion === 'all' || item.region === activeRegion;
     const matchCat = activeCat === 'all' || item.categories.includes(activeCat);
-    const q = searchInput.trim().toLowerCase();
     const matchQuery =
-      !q ||
-      item.name.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q) ||
-      item.countryOrState.toLowerCase().includes(q);
+      !trimmedQuery ||
+      item.name.toLowerCase().includes(trimmedQuery) ||
+      item.description.toLowerCase().includes(trimmedQuery) ||
+      item.countryOrState.toLowerCase().includes(trimmedQuery);
     return matchRegion && matchCat && matchQuery;
   };
 
@@ -61,9 +73,23 @@ export function DiscoverView({
   const intlFiltered = DISCOVER_INTERNATIONAL_DESTINATIONS.filter(filterItem);
   const totalMatches = trendingFiltered.length + indianFiltered.length + intlFiltered.length;
 
+  const hasActiveFilters =
+    activeCat !== 'all' || activeRegion !== 'all' || trimmedQuery.length > 0;
+
+  const showSpotlight =
+    !trimmedQuery &&
+    activeRegion !== 'international' &&
+    (activeCat === 'all' || activeCat === 'mountains' || activeCat === 'nature');
+
   const coorgSaved = savedDestinationIds.includes('coorg-featured');
 
-  const renderCard = (item: DestinationItem) => {
+  const resetAllFilters = () => {
+    setActiveCat('all');
+    setActiveRegion('all');
+    setSearchInput('');
+  };
+
+  const renderCard = (item: DestinationItem, eager = false) => {
     const isSaved = savedDestinationIds.includes(item.id);
     const categorySubtitle = item.categories
       .slice(0, 2)
@@ -73,17 +99,23 @@ export function DiscoverView({
     return (
       <article
         key={item.id}
-        className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary flex flex-col h-full"
+        className="group bg-surface border border-hairline rounded-xl overflow-hidden shadow-xs transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:shadow-md hover:border-border-strong flex flex-col h-full"
       >
         <div
           onClick={() => onStartPlanning({ destination: item.name, coverImage: item.image })}
-          className="relative aspect-[4/3] overflow-hidden bg-light-surface-container cursor-pointer"
+          className="relative aspect-[4/3] overflow-hidden bg-subtle cursor-pointer"
         >
           <SafeImage
             src={item.image}
             alt={item.imageAlt}
             fallbackLabel={item.name}
-            className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]"
+            fallbackSrc={heroFjordImg}
+            loading={eager ? 'eager' : 'lazy'}
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D0B]/40 via-transparent to-transparent"
           />
           <button
             type="button"
@@ -93,8 +125,10 @@ export function DiscoverView({
               e.stopPropagation();
               onToggleSaveDestination(item.id);
             }}
-            className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 flex items-center justify-center border border-light-outline-variant hover:text-light-primary transition-colors cursor-pointer ${
-              isSaved ? 'text-light-primary' : 'text-light-on-surface'
+            className={`absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md flex items-center justify-center border shadow-xs transition-all duration-state-change hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              isSaved
+                ? 'border-accent/40 text-accent'
+                : 'border-hairline text-ink hover:text-accent hover:border-border-strong'
             }`}
           >
             <span
@@ -106,56 +140,79 @@ export function DiscoverView({
             </span>
           </button>
         </div>
+
         <div
           onClick={() => onStartPlanning({ destination: item.name, coverImage: item.image })}
-          className="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1 cursor-pointer"
+          className="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1 cursor-pointer"
         >
-          <div className="flex flex-col gap-gutter-xs">
-            <div className="flex items-baseline justify-between gap-gutter-sm">
-              <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors">
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-label-sm uppercase tracking-[0.06em] text-ink-muted">
+              {item.countryOrState} · {item.days} days · {categorySubtitle}
+            </span>
+
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="font-display text-[21px] leading-[27px] tracking-[-0.012em] text-ink group-hover:text-accent transition-colors">
                 {item.name}
               </h3>
-              <span className="font-mono text-mono-md text-light-primary tabular-nums shrink-0">
+              <span className="font-mono text-mono-md text-accent tabular-nums shrink-0">
                 {item.budgetFormatted}
               </span>
             </div>
-            <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+
+            <p className="font-body text-body-sm text-ink-secondary text-pretty line-clamp-2">
               {item.description}
             </p>
           </div>
-          <span className="font-label text-label-md text-light-on-surface-variant pt-gutter-xs">
-            {item.days} days · {categorySubtitle}
-          </span>
+
+          <div className="pt-3 border-t border-hairline flex items-center justify-between">
+            <span className="font-label text-label-md text-ink-secondary group-hover:text-accent transition-colors">
+              Plan route
+            </span>
+            <span
+              className="material-symbols-outlined text-[16px] text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all"
+              aria-hidden="true"
+            >
+              arrow_forward
+            </span>
+          </div>
         </div>
       </article>
     );
   };
 
   return (
-    <div>
+    <div className="animate-tripora-fade-up max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-8 md:pt-12 pb-16 md:pb-24">
       {/* Editorial Discovery Header & Search */}
-      <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-12 pb-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-xl pb-10 border-b border-light-outline-variant">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span className="font-label text-label-md uppercase tracking-widest text-light-primary">
-              Editorial Discovery
-            </span>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+      <header className="pb-8 border-b border-hairline">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="flex flex-col gap-3 max-w-2xl">
+            <div className="flex items-center gap-2.5 text-accent">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                explore
+              </span>
+              <span className="font-label text-label-sm uppercase tracking-[0.12em]">
+                Editorial Discovery
+              </span>
+            </div>
+            <h1 className="font-display text-display-lg-mobile md:text-[46px] md:leading-[52px] tracking-[-0.025em] text-ink text-balance">
               Where the season calls you next
             </h1>
-            <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            <p className="font-body text-body-lg text-ink-secondary text-pretty">
               Explore quiet hill stations, coastal sanctuaries, and cultural capitals with illustrative per-person budget estimates.
             </p>
           </div>
 
-          {/* Searchbar */}
-          <div className="w-full lg:max-w-md">
+          {/* Search Dock */}
+          <div className="w-full lg:max-w-[420px]">
             <form
               onSubmit={(e) => e.preventDefault()}
               role="search"
-              className="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-sm shadow-sm focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary"
+              className="flex items-center gap-2 bg-surface border border-hairline rounded-full pl-4 pr-1.5 py-1.5 shadow-sm transition-all focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20"
             >
-              <span className="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-[20px] text-ink-muted shrink-0"
+                aria-hidden="true"
+              >
                 search
               </span>
               <input
@@ -165,246 +222,346 @@ export function DiscoverView({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search Coorg, Kyoto, Amalfi..."
-                className="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
+                className="w-full border-0 bg-transparent p-0 font-body text-body-md text-ink placeholder:text-ink-muted focus:ring-0 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
               />
-              <button
-                type="submit"
-                aria-label="Submit search"
-                className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:bg-light-on-primary-container shrink-0 cursor-pointer"
-              >
-                <span>Search</span>
-              </button>
+              {searchInput.length > 0 && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setSearchInput('')}
+                  className="w-7 h-7 rounded-full inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer shrink-0"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    close
+                  </span>
+                </button>
+              )}
+              <Button type="submit" size="sm" aria-label="Submit search">
+                Search
+              </Button>
             </form>
           </div>
         </div>
 
-        {/* Region & Category Filter Bar */}
-        <div className="pt-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-          {/* Category Chips */}
-          <div className="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Travel categories">
-            {CATEGORIES.map((cat) => {
-              const active = activeCat === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setActiveCat(cat)}
-                  className={
-                    active
-                      ? 'rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors cursor-pointer'
-                      : 'rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-surface-container-low transition-colors cursor-pointer'
-                  }
-                >
-                  <span>{cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Region Switcher */}
+        {/* Category & Region Filter Toolbar */}
+        <div className="pt-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div
-            className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-1 self-start md:self-auto"
+            className="flex flex-wrap items-center gap-2"
             role="group"
-            aria-label="Region filter"
+            aria-label="Travel categories"
           >
-            {REGIONS.map((reg) => {
-              const active = activeRegion === reg.id;
+            {CATEGORIES.map((cat) => {
+              const active = activeCat === cat.id;
               return (
                 <button
-                  key={reg.id}
+                  key={cat.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setActiveRegion(reg.id)}
-                  className={
+                  onClick={() => setActiveCat(cat.id)}
+                  className={`rounded-full px-3.5 py-1.5 font-label text-label-md transition-all duration-state-change ease-state-change cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     active
-                      ? 'rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-1 font-label text-label-md shadow-sm transition-colors cursor-pointer'
-                      : 'rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1 font-label text-label-md transition-colors cursor-pointer'
-                  }
-                >
-                  <span>{reg.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Destination Spotlight */}
-      <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-16">
-        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm">
-          <div className="lg:col-span-7 min-h-[300px] lg:min-h-[400px] bg-light-surface-container overflow-hidden">
-            <SafeImage
-              src={TRIPORA_IMAGES.coorg}
-              alt="Misty coffee plantations in Coorg, Karnataka"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="lg:col-span-5 p-gutter-xl md:p-10 flex flex-col justify-between gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between gap-gutter-sm">
-                <span className="font-label text-label-md uppercase tracking-widest text-light-primary">
-                  Featured Destination
-                </span>
-                <span className="font-mono text-mono-md text-light-on-surface-variant">Oct – Mar</span>
-              </div>
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-                Coorg, Karnataka
-              </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Misty coffee estates, shaded Western Ghats ridges, and unhurried Kodava hospitality—ideal for a restorative three-day escape from Bengaluru.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-              <div className="flex items-baseline justify-between">
-                <span className="font-label text-label-md text-light-on-surface-variant">
-                  Illustrative 3-day budget
-                </span>
-                <span className="font-mono text-title-lg text-light-primary tabular-nums">Est. ₹34,500</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-gutter-sm">
-                <button
-                  type="button"
-                  onClick={onOpenSampleItinerary}
-                  className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container cursor-pointer"
-                >
-                  <span>Explore 3-day route</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={coorgSaved}
-                  onClick={() => onToggleSaveDestination('coorg-featured')}
-                  className={`inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer ${
-                    coorgSaved ? 'text-light-primary border-light-primary' : 'text-light-on-surface'
+                      ? 'bg-accent text-accent-ink border border-transparent shadow-xs'
+                      : 'bg-surface border border-hairline text-ink-secondary hover:text-ink hover:bg-subtle hover:border-border-strong'
                   }`}
                 >
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    aria-hidden="true"
-                    style={{ fontVariationSettings: coorgSaved ? "'FILL' 1" : "'FILL' 0" }}
-                  >
-                    bookmark
-                  </span>
-                  <span>{coorgSaved ? 'Saved' : 'Save'}</span>
+                  <span>{cat.label}</span>
                 </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
-        </div>
-      </section>
 
-      {totalMatches === 0 && (
-        <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-16">
-          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
-            <h2 className="font-display text-display-md-mobile text-light-on-surface">
-              No destinations match those filters
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-              Try clearing your search query or switching back to all regions and categories.
+          <SegmentedControl
+            value={activeRegion}
+            options={REGION_OPTIONS}
+            onChange={setActiveRegion}
+            ariaLabel="Region filter"
+            size="sm"
+            className="self-start lg:self-auto"
+          />
+        </div>
+
+        {hasActiveFilters && (
+          <div className="pt-4 mt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+            <p className="font-body text-body-sm text-ink-secondary">
+              Showing{' '}
+              <span className="font-mono text-ink tabular-nums">{totalMatches}</span>{' '}
+              {totalMatches === 1 ? 'destination' : 'destinations'}
+              {activeCat !== 'all' ? ` · ${activeCat.charAt(0).toUpperCase() + activeCat.slice(1)}` : ''}
+              {activeRegion !== 'all'
+                ? ` · ${activeRegion === 'india' ? 'India' : 'International'}`
+                : ''}
+              {trimmedQuery ? ` · “${searchInput.trim()}”` : ''}
             </p>
             <button
               type="button"
-              onClick={() => {
-                setActiveCat('all');
-                setActiveRegion('all');
-                setSearchInput('');
-              }}
-              className="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-light-on-primary-container cursor-pointer"
+              onClick={resetAllFilters}
+              className="inline-flex items-center gap-1 font-label text-label-md text-accent hover:text-accent-hover transition-colors cursor-pointer"
             >
-              Reset filters
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                restart_alt
+              </span>
+              <span>Reset filters</span>
             </button>
+          </div>
+        )}
+      </header>
+
+      {/* Featured Destination Spotlight */}
+      {showSpotlight && (
+        <section className="pt-10 pb-14 md:pb-16">
+          <div className="bg-surface border border-hairline rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-md">
+            <div className="relative lg:col-span-7 min-h-[280px] sm:min-h-[340px] lg:min-h-[430px] bg-subtle overflow-hidden">
+              <SafeImage
+                src={TRIPORA_IMAGES.coorg}
+                alt="Misty coffee plantations in Coorg, Karnataka"
+                fallbackLabel="Coorg, Karnataka"
+                fallbackSrc={heroFjordImg}
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D0B]/70 via-[#080D0B]/10 to-transparent"
+              />
+              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-pure-white">
+                <span className="font-mono text-label-sm uppercase tracking-[0.08em] text-pure-white/90">
+                  12.42° N · Western Ghats · Karnataka
+                </span>
+                <span className="font-mono text-label-sm uppercase tracking-[0.08em] text-pure-white/90">
+                  Best season: Oct – Mar
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
+              <div className="flex flex-col gap-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-label text-label-sm uppercase tracking-[0.12em] text-accent">
+                    Featured Destination
+                  </span>
+                  <span className="font-mono text-label-md text-ink-muted tabular-nums">
+                    3 days · Slow pace
+                  </span>
+                </div>
+                <h2 className="font-display text-display-md-mobile md:text-display-md text-ink text-balance">
+                  Coorg, Karnataka
+                </h2>
+                <p className="font-body text-body-md text-ink-secondary text-pretty">
+                  Misty coffee estates, shaded Western Ghats ridges, and unhurried Kodava hospitality—ideal for a restorative three-day escape from Bengaluru.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-5 pt-5 border-t border-hairline">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-label text-label-md text-ink-secondary">
+                    Illustrative 3-day budget
+                  </span>
+                  <span className="font-mono text-title-lg text-accent tabular-nums">
+                    Est. ₹34,500
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={onOpenSampleItinerary}
+                    rightIcon={
+                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        arrow_forward
+                      </span>
+                    }
+                  >
+                    Explore 3-day route
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    aria-pressed={coorgSaved}
+                    onClick={() => onToggleSaveDestination('coorg-featured')}
+                    leftIcon={
+                      <span
+                        className={`material-symbols-outlined text-[18px] ${
+                          coorgSaved ? 'text-accent' : ''
+                        }`}
+                        aria-hidden="true"
+                        style={{ fontVariationSettings: coorgSaved ? "'FILL' 1" : "'FILL' 0" }}
+                      >
+                        bookmark
+                      </span>
+                    }
+                    className={coorgSaved ? 'border-accent/50 text-accent' : ''}
+                  >
+                    {coorgSaved ? 'Saved' : 'Save'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Empty Filter State */}
+      {totalMatches === 0 && (
+        <section className="py-12">
+          <div className="bg-surface border border-hairline rounded-2xl p-10 md:p-14 text-center flex flex-col items-center gap-4 shadow-xs">
+            <div className="w-12 h-12 rounded-full bg-accent-soft text-accent flex items-center justify-center">
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                travel_explore
+              </span>
+            </div>
+            <h2 className="font-display text-display-md-mobile text-ink text-balance">
+              No destinations match those filters
+            </h2>
+            <p className="font-body text-body-md text-ink-secondary max-w-md text-pretty">
+              Try clearing your search query or switching back to all regions and categories.
+            </p>
+            <div className="pt-2">
+              <Button type="button" onClick={resetAllFilters}>
+                Reset filters
+              </Button>
+            </div>
           </div>
         </section>
       )}
 
       {/* Trending Now */}
       {trendingFiltered.length > 0 && (
-        <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-10">
-            <div className="flex flex-col gap-gutter-xs">
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+        <section
+          className={`${showSpotlight ? 'pt-14 border-t border-hairline' : 'pt-10'} pb-14 md:pb-16`}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm uppercase tracking-[0.1em] text-accent">
+                Seasonal Momentum
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-md text-ink text-balance">
                 Trending this season
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <p className="font-body text-body-md text-ink-secondary">
                 Destinations travelers are planning most for upcoming winter and spring journeys.
               </p>
             </div>
-            <span className="font-label text-label-md text-light-on-surface-variant">
+            <span className="font-mono text-label-md text-ink-muted shrink-0">
               Budgets are illustrative estimates
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            {trendingFiltered.map(renderCard)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {trendingFiltered.map((item, idx) => renderCard(item, idx < 3))}
           </div>
         </section>
       )}
 
       {/* Popular Indian Destinations */}
       {indianFiltered.length > 0 && (
-        <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
-          <div className="flex flex-col gap-gutter-xs mb-10">
-            <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-              Popular Indian destinations
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              From Western Ghats coffee hills to Himalayan valleys and heritage cities.
-            </p>
+        <section className="py-14 md:py-16 border-t border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm uppercase tracking-[0.1em] text-accent">
+                Domestic Atlas
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-md text-ink text-balance">
+                Popular Indian destinations
+              </h2>
+              <p className="font-body text-body-md text-ink-secondary">
+                From Western Ghats coffee hills to Himalayan valleys and heritage cities.
+              </p>
+            </div>
+            <span className="font-mono text-label-md text-ink-muted tabular-nums shrink-0">
+              {indianFiltered.length} {indianFiltered.length === 1 ? 'route' : 'routes'}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {indianFiltered.map(renderCard)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {indianFiltered.map((item) => renderCard(item))}
           </div>
         </section>
       )}
 
       {/* International Destinations */}
       {intlFiltered.length > 0 && (
-        <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
-          <div className="flex flex-col gap-gutter-xs mb-10">
-            <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-              International journeys
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              Thoughtfully paced itineraries across Asia and Europe, excluding long-haul airfare.
-            </p>
+        <section className="py-14 md:py-16 border-t border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm uppercase tracking-[0.1em] text-accent">
+                Long-Haul Horizons
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-md text-ink text-balance">
+                International journeys
+              </h2>
+              <p className="font-body text-body-md text-ink-secondary">
+                Thoughtfully paced itineraries across Asia and Europe, excluding long-haul airfare.
+              </p>
+            </div>
+            <span className="font-mono text-label-md text-ink-muted tabular-nums shrink-0">
+              {intlFiltered.length} {intlFiltered.length === 1 ? 'route' : 'routes'}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            {intlFiltered.map(renderCard)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {intlFiltered.map((item) => renderCard(item))}
           </div>
         </section>
       )}
 
-      {/* Curated Collections Strip */}
-      <section className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-t border-light-outline-variant">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      {/* Photographic Curated Collections Strip */}
+      <section className="pt-14 md:pt-16 border-t border-hairline">
+        <div className="flex flex-col gap-1.5 mb-8">
+          <span className="font-label text-label-sm uppercase tracking-[0.1em] text-accent">
+            Curated Editions
+          </span>
+          <h2 className="font-display text-display-md-mobile md:text-display-md text-ink text-balance">
+            Collections by pace and character
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <button
             type="button"
             onClick={() => {
               setActiveCat('mountains');
               setActiveRegion('all');
+              setSearchInput('');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="group text-left bg-light-primary-container border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-light-primary transition-colors h-full cursor-pointer"
+            className="group relative text-left rounded-2xl overflow-hidden border border-hairline shadow-sm hover:shadow-lg min-h-[280px] sm:min-h-[300px] flex flex-col justify-end p-6 sm:p-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md uppercase tracking-widest text-light-primary">
-                Collection
-              </span>
-              <h3 className="font-display text-display-md-mobile text-light-on-surface group-hover:text-light-primary transition-colors">
-                Slow Highland Retreats
-              </h3>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Cool-climate escapes across Coorg, Munnar, Ladakh, and the Swiss Alps.
-              </p>
-            </div>
-            <div className="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant w-full">
-              <span className="font-mono text-mono-md text-light-on-primary-container">8 destinations</span>
-              <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
-                north_east
-              </span>
+            <SafeImage
+              src={TRIPORA_IMAGES.heroSwitzerland}
+              alt="Swiss alpine valley and calm mirror lake"
+              fallbackLabel="Slow Highland Retreats"
+              fallbackSrc={heroFjordImg}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/92 via-[#080D0B]/50 to-[#080D0B]/15"
+            />
+            <div className="relative z-10 flex flex-col justify-between gap-6 w-full">
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-sm uppercase tracking-[0.12em] text-[#A8DFC6]">
+                  Collection · Mountains &amp; Alpine
+                </span>
+                <h3 className="font-display text-display-md-mobile sm:text-[32px] sm:leading-[38px] text-pure-white">
+                  Slow Highland Retreats
+                </h3>
+                <p className="font-body text-body-md text-pure-white/85 max-w-md text-pretty">
+                  Cool-climate escapes across Coorg, Munnar, Ladakh, and the Swiss Alps.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-4 border-t border-pure-white/20 w-full">
+                <span className="font-mono text-mono-md text-pure-white/90 tabular-nums">
+                  8 destinations
+                </span>
+                <span className="w-9 h-9 rounded-full bg-pure-white/15 border border-pure-white/25 flex items-center justify-center text-pure-white transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    north_east
+                  </span>
+                </span>
+              </div>
             </div>
           </button>
 
@@ -413,26 +570,45 @@ export function DiscoverView({
             onClick={() => {
               setActiveCat('culture');
               setActiveRegion('all');
+              setSearchInput('');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="group text-left bg-light-secondary-container border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-light-primary transition-colors h-full cursor-pointer"
+            className="group relative text-left rounded-2xl overflow-hidden border border-hairline shadow-sm hover:shadow-lg min-h-[280px] sm:min-h-[300px] flex flex-col justify-end p-6 sm:p-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md uppercase tracking-widest text-light-on-secondary-container">
-                Collection
-              </span>
-              <h3 className="font-display text-display-md-mobile text-light-on-surface group-hover:text-light-primary transition-colors">
-                Heritage &amp; Living Craft
-              </h3>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Architectural sanctuaries in Jaipur, Udaipur, and Kyoto.
-              </p>
-            </div>
-            <div className="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant w-full">
-              <span className="font-mono text-mono-md text-light-on-secondary-container">11 destinations</span>
-              <span className="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">
-                north_east
-              </span>
+            <SafeImage
+              src={TRIPORA_IMAGES.udaipur}
+              alt="Marble lakeside palace in Udaipur at twilight"
+              fallbackLabel="Heritage & Living Craft"
+              fallbackSrc={heroFjordImg}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/92 via-[#080D0B]/50 to-[#080D0B]/15"
+            />
+            <div className="relative z-10 flex flex-col justify-between gap-6 w-full">
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-sm uppercase tracking-[0.12em] text-[#F1CA7E]">
+                  Collection · Architecture &amp; Craft
+                </span>
+                <h3 className="font-display text-display-md-mobile sm:text-[32px] sm:leading-[38px] text-pure-white">
+                  Heritage &amp; Living Craft
+                </h3>
+                <p className="font-body text-body-md text-pure-white/85 max-w-md text-pretty">
+                  Architectural sanctuaries in Jaipur, Udaipur, and Kyoto.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-4 border-t border-pure-white/20 w-full">
+                <span className="font-mono text-mono-md text-pure-white/90 tabular-nums">
+                  11 destinations
+                </span>
+                <span className="w-9 h-9 rounded-full bg-pure-white/15 border border-pure-white/25 flex items-center justify-center text-pure-white transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    north_east
+                  </span>
+                </span>
+              </div>
             </div>
           </button>
         </div>

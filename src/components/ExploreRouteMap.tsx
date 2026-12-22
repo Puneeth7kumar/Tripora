@@ -7,12 +7,14 @@ import {
   useAdvancedMarkerRef,
   useMap,
 } from '@vis.gl/react-google-maps';
+import { useTheme } from '../context/ThemeContext';
 import type {
   ExploreDestinationCandidate,
   ExplorePlaceStop,
   ExploreRouteSummary,
 } from '../types/explore';
 import type { SelectedLocation } from '../types/tripora';
+import { AlertBanner, Button } from './ui';
 
 interface ExploreRouteMapProps {
   origin: SelectedLocation;
@@ -73,21 +75,21 @@ function InteractivePinMarker({
       </AdvancedMarker>
       {isOpen && marker && (
         <InfoWindow anchor={marker} maxWidth={260} onCloseClick={onClose}>
-          <div className="p-1 text-light-on-surface font-body">
-            <span className="font-label text-[11px] uppercase tracking-wider text-light-primary block">
+          <div className="p-1.5 text-ink font-body">
+            <span className="font-label text-[11px] uppercase tracking-wider text-accent block">
               {subtitle}
             </span>
-            <p className="font-headline text-[14px] font-semibold leading-snug mt-0.5">{title}</p>
+            <p className="font-headline text-[14px] font-semibold leading-snug mt-0.5 text-ink">
+              {title}
+            </p>
             {address && (
-              <p className="text-[12px] text-light-on-surface-variant mt-1 leading-snug">
-                {address}
-              </p>
+              <p className="text-[12px] text-ink-secondary mt-1 leading-snug">{address}</p>
             )}
             {actionLabel && onAction && (
               <button
                 type="button"
                 onClick={onAction}
-                className="mt-2 inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3 py-1 text-[11px] font-medium cursor-pointer"
+                className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-accent text-accent-ink px-3 py-1 text-[11px] font-medium hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 <span>{actionLabel}</span>
               </button>
@@ -103,10 +105,14 @@ function RoutePolylineOverlay({
   outboundPoints,
   returnPoints,
   fitPoints,
+  outboundColor,
+  returnColor,
 }: {
   outboundPoints: google.maps.LatLngLiteral[];
   returnPoints: google.maps.LatLngLiteral[];
   fitPoints: google.maps.LatLngLiteral[];
+  outboundColor: string;
+  returnColor: string;
 }) {
   const map = useMap();
   const polylinesRef = useRef<google.maps.Polyline[]>([]);
@@ -115,13 +121,12 @@ function RoutePolylineOverlay({
     const outFirst = outboundPoints[0];
     const outLast = outboundPoints[outboundPoints.length - 1];
     const retLast = returnPoints[returnPoints.length - 1];
-    return `${outboundPoints.length}:${outFirst?.lat ?? 0},${outFirst?.lng ?? 0}->${outLast?.lat ?? 0},${outLast?.lng ?? 0}|ret:${returnPoints.length}:${retLast?.lat ?? 0}`;
-  }, [outboundPoints, returnPoints]);
+    return `${outboundColor}:${returnColor}:${outboundPoints.length}:${outFirst?.lat ?? 0},${outFirst?.lng ?? 0}->${outLast?.lat ?? 0},${outLast?.lng ?? 0}|ret:${returnPoints.length}:${retLast?.lat ?? 0}`;
+  }, [outboundPoints, returnPoints, outboundColor, returnColor]);
 
   useEffect(() => {
     if (!map) return;
 
-    // Clean up prior polylines stored in ref
     polylinesRef.current.forEach((p) => p.setMap(null));
     polylinesRef.current = [];
 
@@ -131,7 +136,7 @@ function RoutePolylineOverlay({
       const outboundLine = new google.maps.Polyline({
         path: outboundPoints,
         geodesic: true,
-        strokeColor: '#315C4C',
+        strokeColor: outboundColor,
         strokeOpacity: 0.92,
         strokeWeight: 4,
         map,
@@ -143,14 +148,14 @@ function RoutePolylineOverlay({
       const returnLine = new google.maps.Polyline({
         path: returnPoints,
         geodesic: true,
-        strokeColor: '#7A5900',
+        strokeColor: returnColor,
         strokeOpacity: 0,
         strokeWeight: 3,
         icons: [
           {
             icon: {
               path: 'M 0,-1 0,1',
-              strokeOpacity: 0.78,
+              strokeOpacity: 0.8,
               strokeWeight: 3,
               scale: 3,
             },
@@ -172,7 +177,7 @@ function RoutePolylineOverlay({
       }
       map.fitBounds(bounds, { top: 48, right: 48, bottom: 48, left: 48 });
     }
-  }, [map, polylineKey, outboundPoints, returnPoints, fitPoints]);
+  }, [map, polylineKey, outboundPoints, returnPoints, fitPoints, outboundColor, returnColor]);
 
   useEffect(() => {
     return () => {
@@ -195,7 +200,11 @@ export function ExploreRouteMap({
   onRetryRoute,
   onAddAlternativeStop,
 }: ExploreRouteMapProps) {
+  const { resolvedTheme } = useTheme();
   const [openMarkerId, setOpenMarkerId] = useState<string | null>(null);
+
+  const outboundColor = resolvedTheme === 'dark' ? '#63B995' : '#234F3E';
+  const returnColor = resolvedTheme === 'dark' ? '#DFAD56' : '#8B5E12';
 
   const originPt: google.maps.LatLngLiteral = {
     lat: origin.lat ?? destination.lat,
@@ -227,47 +236,55 @@ export function ExploreRouteMap({
   }, [stops]);
 
   return (
-    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden shadow-sm">
-      <div className="px-gutter-lg py-3.5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-headline text-title-md text-light-on-surface">
+    <div className="bg-surface border border-hairline rounded-2xl overflow-hidden shadow-sm">
+      <div className="px-6 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="font-headline text-title-lg font-semibold text-ink">
             Interactive Trip Route Map
           </h3>
-          <span className="font-mono text-label-sm text-light-on-surface-variant">
+          <span className="font-mono text-[12px] text-ink-secondary tabular-nums">
             {route.outboundDistanceKm} km out · {route.returnDistanceKm} km return ·{' '}
             {route.trafficAware ? 'Traffic-aware estimate' : 'Standard road estimate'}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-[12px] font-body text-light-on-surface-variant">
+        <div className="flex flex-wrap items-center gap-4 text-[12px] font-body text-ink-secondary">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 h-0.5 bg-[#315C4C] inline-block" /> Outbound route
+            <span
+              className="w-4 h-0.5 inline-block rounded-full"
+              style={{ backgroundColor: outboundColor }}
+            />{' '}
+            Outbound route
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 h-0.5 border-b-2 border-dashed border-[#7A5900] inline-block" />{' '}
+            <span
+              className="w-4 h-0.5 border-b-2 border-dashed inline-block"
+              style={{ borderColor: returnColor }}
+            />{' '}
             Return route
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EDE7DD] border border-[#7A5900] inline-block" />{' '}
+            <span className="w-2.5 h-2.5 rounded-full bg-brass-soft border border-brass inline-block" />{' '}
             Optional en-route stop
           </span>
         </div>
       </div>
 
       {routeError && (
-        <div className="px-gutter-lg py-3 bg-light-error/10 border-b border-light-error flex items-center justify-between gap-3">
-          <span className="font-body text-body-sm text-light-error">{routeError}</span>
-          <button
-            type="button"
-            onClick={onRetryRoute}
-            className="rounded-full border border-light-error px-3 py-1 font-label text-label-sm text-light-error hover:bg-light-error/10 cursor-pointer shrink-0"
-          >
-            Retry Route
-          </button>
-        </div>
+        <AlertBanner
+          tone="danger"
+          className="border-x-0 border-t-0 justify-between px-6"
+          action={
+            <Button type="button" variant="danger" size="sm" onClick={onRetryRoute}>
+              Retry Route
+            </Button>
+          }
+        >
+          {routeError}
+        </AlertBanner>
       )}
 
-      <div className="relative h-[380px] md:h-[460px] w-full bg-light-surface-container">
+      <div className="relative h-[380px] md:h-[460px] w-full bg-muted">
         <GoogleMap
           mapId="DEMO_MAP_ID"
           internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
@@ -283,6 +300,8 @@ export function ExploreRouteMap({
             outboundPoints={route.outboundPoints}
             returnPoints={route.returnPoints}
             fitPoints={fitPoints}
+            outboundColor={outboundColor}
+            returnColor={returnColor}
           />
 
           {/* Starting Location */}
@@ -377,14 +396,14 @@ export function ExploreRouteMap({
         </GoogleMap>
 
         {isRecalculating && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-full px-4 py-1.5 shadow-md flex items-center gap-2 z-10">
+          <div className="animate-tripora-pop-in absolute top-3.5 left-1/2 -translate-x-1/2 bg-surface/95 backdrop-blur-md border border-hairline rounded-full px-4 py-1.5 shadow-md flex items-center gap-2 z-10">
             <span
-              className="material-symbols-outlined text-[16px] text-light-primary animate-spin"
+              className="material-symbols-outlined text-[16px] text-accent animate-spin"
               aria-hidden="true"
             >
               progress_activity
             </span>
-            <span className="font-label text-label-sm text-light-on-surface">
+            <span className="font-label text-label-sm text-ink whitespace-nowrap">
               Recalculating route &amp; timeline...
             </span>
           </div>

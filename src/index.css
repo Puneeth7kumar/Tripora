@@ -1,36 +1,171 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-warm-off-white: #FAF9F6;
+/* ==========================================================================
+   Tripora Design System — Theme Polarity Tokens
+   Light: Warm Ivory Editorial & Alpine Cypress
+   Dark:  Deep Forest-Green Night & Luminous Cypress
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --tripora-bg-canvas: #FAF7F0;
+  --tripora-bg-surface: #FFFFFF;
+  --tripora-bg-subtle: #F3EFE6;
+  --tripora-bg-muted: #EAE3D5;
+  --tripora-bg-elevated: rgba(255, 255, 255, 0.86);
+
+  /* Text Hierarchy */
+  --tripora-text-primary: #151A17;
+  --tripora-text-secondary: #565F59;
+  --tripora-text-muted: #767F79;
+
+  /* Brand & Accent */
+  --tripora-accent-primary: #234F3E;
+  --tripora-accent-hover: #18392C;
+  --tripora-accent-ink: #FFFFFF;
+  --tripora-accent-soft: #E5EFEA;
+  --tripora-accent-soft-ink: #0F3426;
+  --tripora-accent-brass: #8B5E12;
+  --tripora-accent-brass-soft: #F7EFE0;
+
+  /* Borders & Hairlines */
+  --tripora-border-hairline: #E2DDD1;
+  --tripora-border-strong: #B9B3A5;
+
+  /* Semantic Status */
+  --tripora-success: #1F5B42;
+  --tripora-success-soft: #E4F2EB;
+  --tripora-warning: #8A5B00;
+  --tripora-warning-soft: #FDF5E3;
+  --tripora-warning-border: #E8D2A2;
+  --tripora-danger: #B42318;
+  --tripora-danger-soft: #FDECEC;
+
+  /* Shadows */
+  --tripora-shadow-xs: 0 1px 2px rgba(21, 26, 23, 0.04);
+  --tripora-shadow-sm: 0 2px 8px rgba(21, 26, 23, 0.05), 0 1px 2px rgba(21, 26, 23, 0.04);
+  --tripora-shadow-md: 0 10px 28px -6px rgba(21, 26, 23, 0.08), 0 2px 6px rgba(21, 26, 23, 0.04);
+  --tripora-shadow-lg: 0 22px 48px -12px rgba(21, 26, 23, 0.14), 0 4px 12px rgba(21, 26, 23, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Core Surfaces — Deep Charcoal & Midnight Forest Palette */
+  --tripora-bg-canvas: #0A100E;
+  --tripora-bg-surface: #111A16;
+  --tripora-bg-subtle: #16221D;
+  --tripora-bg-muted: #1E2E27;
+  --tripora-bg-elevated: rgba(17, 26, 22, 0.84);
+
+  /* Text Hierarchy */
+  --tripora-text-primary: #F3F0E8;
+  --tripora-text-secondary: #A9B5AE;
+  --tripora-text-muted: #7C8B83;
+
+  /* Brand & Accent — Muted Sage & Luminous Cypress */
+  --tripora-accent-primary: #63B995;
+  --tripora-accent-hover: #79CAA8;
+  --tripora-accent-ink: #071610;
+  --tripora-accent-soft: #173327;
+  --tripora-accent-soft-ink: #CBEAD9;
+  --tripora-accent-brass: #DFAD56;
+  --tripora-accent-brass-soft: #2A2416;
+
+  /* Borders & Hairlines */
+  --tripora-border-hairline: #21342C;
+  --tripora-border-strong: #375146;
+
+  /* Semantic Status */
+  --tripora-success: #63C798;
+  --tripora-success-soft: #153125;
+  --tripora-warning: #EEBC63;
+  --tripora-warning-soft: #292213;
+  --tripora-warning-border: #524222;
+  --tripora-danger: #F87171;
+  --tripora-danger-soft: #381818;
+
+  /* Shadows */
+  --tripora-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --tripora-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(243, 240, 232, 0.04);
+  --tripora-shadow-md: 0 14px 34px -6px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(243, 240, 232, 0.05);
+  --tripora-shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(243, 240, 232, 0.06);
+}
+
+@theme inline {
+  /* ---- New Centralized Semantic Design System Tokens ---- */
+  --color-canvas: var(--tripora-bg-canvas);
+  --color-surface: var(--tripora-bg-surface);
+  --color-subtle: var(--tripora-bg-subtle);
+  --color-muted: var(--tripora-bg-muted);
+  --color-elevated: var(--tripora-bg-elevated);
+
+  --color-ink: var(--tripora-text-primary);
+  --color-ink-secondary: var(--tripora-text-secondary);
+  --color-ink-muted: var(--tripora-text-muted);
+
+  --color-accent: var(--tripora-accent-primary);
+  --color-accent-hover: var(--tripora-accent-hover);
+  --color-accent-ink: var(--tripora-accent-ink);
+  --color-accent-soft: var(--tripora-accent-soft);
+  --color-accent-soft-ink: var(--tripora-accent-soft-ink);
+  --color-brass: var(--tripora-accent-brass);
+  --color-brass-soft: var(--tripora-accent-brass-soft);
+
+  --color-hairline: var(--tripora-border-hairline);
+  --color-border-strong: var(--tripora-border-strong);
+
+  --color-status-success: var(--tripora-success);
+  --color-status-success-soft: var(--tripora-success-soft);
+  --color-status-warning: var(--tripora-warning);
+  --color-status-warning-soft: var(--tripora-warning-soft);
+  --color-status-danger: var(--tripora-danger);
+  --color-status-danger-soft: var(--tripora-danger-soft);
+
+  /* ---- Photographic Overlay Constants (Invariant across themes) ---- */
   --color-pure-white: #FFFFFF;
-  --color-deep-charcoal: #171717;
-  --color-muted-grey: #858585;
-  --color-forest-green: #315C4C;
-  --color-soft-sage: #E9EFE9;
-  --color-warm-sand: #EDE7DD;
-  --color-success: #234E3F;
-  --color-on-success: #FFFFFF;
-  --color-warning: #7A5900;
+  --color-deep-charcoal: #121715;
+  --color-soft-sage: #E6EFEA;
+
+  /* ---- Compatibility Bridge for Existing Feature Views ---- */
+  --color-warm-off-white: var(--tripora-bg-canvas);
+  --color-muted-grey: var(--tripora-text-muted);
+  --color-forest-green: var(--tripora-accent-primary);
+  --color-warm-sand: var(--tripora-bg-muted);
+  --color-success: var(--tripora-success);
+  --color-on-success: var(--tripora-accent-ink);
+  --color-warning: var(--tripora-warning);
   --color-on-warning: #FFFFFF;
-  --color-light-primary: #315C4C;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #E9EFE9;
-  --color-light-on-primary-container: #083729;
-  --color-light-secondary: #615E56;
-  --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #EDE7DD;
-  --color-light-on-secondary-container: #1D1B16;
-  --color-light-surface: #FAF9F6;
-  --color-light-surface-container-low: #F6F0E6;
-  --color-light-surface-container: #EDE7DD;
-  --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-on-surface: #171717;
-  --color-light-on-surface-variant: #5F5E5E;
-  --color-light-outline: #8A938E;
-  --color-light-outline-variant: #DCE4DF;
-  --color-light-error: #BA1A1A;
+
+  --color-light-primary: var(--tripora-accent-primary);
+  --color-light-on-primary: var(--tripora-accent-ink);
+  --color-light-primary-container: var(--tripora-accent-soft);
+  --color-light-on-primary-container: var(--tripora-accent-soft-ink);
+  --color-light-secondary: var(--tripora-text-secondary);
+  --color-light-on-secondary: var(--tripora-accent-ink);
+  --color-light-secondary-container: var(--tripora-bg-muted);
+  --color-light-on-secondary-container: var(--tripora-text-primary);
+  --color-light-surface: var(--tripora-bg-canvas);
+  --color-light-surface-container-low: var(--tripora-bg-subtle);
+  --color-light-surface-container: var(--tripora-bg-muted);
+  --color-light-surface-container-lowest: var(--tripora-bg-surface);
+  --color-light-on-surface: var(--tripora-text-primary);
+  --color-light-on-surface-variant: var(--tripora-text-secondary);
+  --color-light-outline: var(--tripora-border-strong);
+  --color-light-outline-variant: var(--tripora-border-hairline);
+  --color-light-error: var(--tripora-danger);
   --color-light-on-error: #FFFFFF;
 
+  /* ---- Shadows ---- */
+  --shadow-xs: var(--tripora-shadow-xs);
+  --shadow-sm: var(--tripora-shadow-sm);
+  --shadow-md: var(--tripora-shadow-md);
+  --shadow-lg: var(--tripora-shadow-lg);
+
+  /* ---- Radius Scale ---- */
   --radius-sm: 6px;
   --radius: 10px;
   --radius-DEFAULT: 10px;
@@ -39,6 +174,7 @@
   --radius-xl: 24px;
   --radius-full: 9999px;
 
+  /* ---- Spacing & Layout ---- */
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
   --spacing-gutter-md: 16px;
@@ -47,56 +183,58 @@
   --spacing-section: 64px;
   --spacing-page-margin: 32px;
 
-  --font-display: "Crimson Pro", Georgia, serif;
-  --font-headline: "Inter", system-ui, sans-serif;
-  --font-title: "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-label: "Inter", system-ui, sans-serif;
-  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  /* ---- Typography Families ---- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* ---- Typographic Scale ---- */
   --text-display-lg: 56px;
   --text-display-lg--line-height: 62px;
-  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--letter-spacing: -0.028em;
   --text-display-lg--font-weight: 400;
 
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 38px;
-  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile: 34px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.022em;
   --text-display-lg-mobile--font-weight: 400;
 
   --text-display-md: 40px;
   --text-display-md--line-height: 46px;
-  --text-display-md--letter-spacing: -0.25px;
+  --text-display-md--letter-spacing: -0.022em;
   --text-display-md--font-weight: 400;
 
   --text-display-md-mobile: 28px;
   --text-display-md-mobile--line-height: 34px;
-  --text-display-md-mobile--letter-spacing: -0.2px;
+  --text-display-md-mobile--letter-spacing: -0.018em;
   --text-display-md-mobile--font-weight: 400;
 
   --text-headline-lg: 32px;
   --text-headline-lg--line-height: 38px;
-  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--letter-spacing: -0.025em;
   --text-headline-lg--font-weight: 600;
 
   --text-headline-md: 24px;
   --text-headline-md--line-height: 30px;
-  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--letter-spacing: -0.02em;
   --text-headline-md--font-weight: 600;
 
   --text-headline-sm: 20px;
   --text-headline-sm--line-height: 26px;
-  --text-headline-sm--letter-spacing: -0.2px;
+  --text-headline-sm--letter-spacing: -0.015em;
   --text-headline-sm--font-weight: 600;
 
   --text-title-lg: 18px;
   --text-title-lg--line-height: 24px;
-  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--letter-spacing: -0.01em;
   --text-title-lg--font-weight: 600;
 
   --text-title-md: 15px;
   --text-title-md--line-height: 22px;
-  --text-title-md--letter-spacing: 0px;
+  --text-title-md--letter-spacing: -0.005em;
   --text-title-md--font-weight: 500;
 
   --text-body-lg: 16px;
@@ -116,31 +254,176 @@
 
   --text-label-lg: 14px;
   --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--letter-spacing: -0.005em;
   --text-label-lg--font-weight: 500;
 
   --text-label-md: 12px;
   --text-label-md--line-height: 16px;
-  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--letter-spacing: 0.01em;
   --text-label-md--font-weight: 500;
 
   --text-label-sm: 11px;
   --text-label-sm--line-height: 14px;
-  --text-label-sm--letter-spacing: 0.4px;
-  --text-label-sm--font-weight: 500;
+  --text-label-sm--letter-spacing: 0.04em;
+  --text-label-sm--font-weight: 600;
 
   --text-mono-md: 13px;
   --text-mono-md--line-height: 18px;
   --text-mono-md--letter-spacing: 0px;
-  --text-mono-md--font-weight: 400;
+  --text-mono-md--font-weight: 500;
 
-  --transition-duration-state-change: 150ms;
+  /* ---- Motion Tokens ---- */
+  --transition-duration-state-change: 160ms;
   --transition-duration-surface-enter: 240ms;
   --transition-duration-surface-exit: 160ms;
 
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
-  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ==========================================================================
+   Global Typography, Transitions & Micro-Interaction Keyframes
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--tripora-bg-canvas);
+    color: var(--tripora-text-primary);
+    transition:
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Ensure numeric inputs, timers, prices align cleanly */
+  .font-mono,
+  [data-tabular="true"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Smooth range slider accent */
+  input[type="range"] {
+    accent-color: var(--tripora-accent-primary);
+  }
+}
+
+@keyframes tripora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tripora-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tripora-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tripora-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tripora-fade-up {
+  animation: tripora-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tripora-pop-in {
+  animation: tripora-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tripora-modal-in {
+  animation: tripora-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tripora-backdrop-in {
+  animation: tripora-backdrop-in 180ms ease-out both;
+}
+
+@keyframes tripora-hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-tripora-hero-zoom {
+  animation: tripora-hero-zoom 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-section {
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Google Maps InfoWindow surface polish across light & dark themes */
+.dark .gm-style .gm-style-iw-c {
+  background-color: var(--tripora-bg-surface) !important;
+  color: var(--tripora-text-primary) !important;
+  border: 1px solid var(--tripora-border-hairline);
+}
+
+.dark .gm-style .gm-style-iw-tc::after {
+  background: var(--tripora-bg-surface) !important;
+}
+
+.dark .gm-style .gm-ui-hover-effect > span {
+  background-color: var(--tripora-text-primary) !important;
 }
 
 .material-symbols-outlined {
@@ -157,4 +440,18 @@
 
 [hidden] {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
