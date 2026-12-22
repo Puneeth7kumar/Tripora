@@ -258,7 +258,7 @@ export default function App() {
   };
 
   const appShell = (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink font-body transition-colors duration-200">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip flex flex-col bg-canvas text-ink font-body transition-colors duration-200">
       {gmpQuotaExceeded && (
         <AlertBanner
           tone="warning"
@@ -287,7 +287,7 @@ export default function App() {
         savedTripsCount={savedTrips.length}
       />
 
-      <main id="top" key={activeView} className="flex-1 animate-tripora-fade-up">
+      <main id="top" key={activeView} className="flex-1 w-full min-w-0 animate-tripora-fade-up">
         {activeView === 'landing' && (
           <LandingView
             savedDestinationIds={savedDestinationIds}

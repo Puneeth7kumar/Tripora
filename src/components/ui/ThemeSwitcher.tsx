@@ -186,17 +186,17 @@ export function ThemeSwitcher({
           onClick={toggle}
           aria-label={activeLabel}
           title={activeLabel}
-          className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full border transition-all duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+          className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full border shrink-0 transition-all duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
             isOpen
               ? 'bg-subtle border-border-strong text-ink'
               : 'bg-surface/80 border-hairline text-ink-secondary hover:text-ink hover:bg-subtle hover:border-border-strong'
           }`}
           {...triggerProps}
         >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
             {triggerIcon}
           </span>
-          <span className="hidden lg:inline font-label text-label-md capitalize">
+          <span className="hidden xl:inline font-label text-label-md capitalize whitespace-nowrap">
             {themeMode}
           </span>
           <span

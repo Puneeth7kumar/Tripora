@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { TriporaView } from '../types/tripora';
 import { Button, IconButton, ThemeSwitcher } from './ui';
 
@@ -30,19 +30,32 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Close mobile/tablet drawer automatically when zooming out or resizing to desktop
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobileMenuOpen(false);
+      }
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
   const handleNav = (view: TriporaView, hash?: string) => {
     setMobileMenuOpen(false);
     onNavigate(view, hash);
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-canvas/82 backdrop-blur-2xl border-b border-hairline/80 transition-colors duration-200">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 w-full max-w-full supports-[backdrop-filter]:bg-canvas/82 bg-canvas/95 backdrop-blur-2xl border-b border-hairline/80 transition-colors duration-200">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-[72px] flex items-center justify-between gap-3 sm:gap-4 xl:gap-8">
         {/* Zone 1: Editorial Brand Mark */}
         <button
           type="button"
           onClick={() => handleNav('landing')}
-          className="group inline-flex items-center gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-md py-1 whitespace-nowrap shrink-0 cursor-pointer"
+          className="group inline-flex items-center gap-2 sm:gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-md py-1 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <svg
             width="28"
@@ -62,13 +75,16 @@ export function Navbar({
             <path d="M14 4.8V11.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
             <circle cx="14" cy="14" r="2.1" fill="currentColor" />
           </svg>
-          <span className="font-display text-[22px] font-medium tracking-[-0.02em] text-ink">
+          <span className="font-display text-[21px] sm:text-[22px] font-medium tracking-[-0.02em] text-ink">
             Tripora
           </span>
         </button>
 
-        {/* Zone 2: Refined Navigation Links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8 lg:gap-10">
+        {/* Zone 2: Refined Navigation Links (desktop >= 1024px so tablets & zoomed windows never overflow) */}
+        <nav
+          aria-label="Primary"
+          className="hidden lg:flex items-center gap-5 xl:gap-8 min-w-0 shrink"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.view;
             return (
@@ -77,7 +93,7 @@ export function Navbar({
                 type="button"
                 onClick={() => handleNav(item.view, item.hash)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative font-label text-[14px] py-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${
+                className={`relative font-label text-[13.5px] xl:text-[14px] py-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${
                   isActive ? 'text-ink font-semibold' : 'text-ink-secondary hover:text-ink'
                 }`}
               >
@@ -94,15 +110,15 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleNav('landing', 'how-it-works')}
-            className="font-label text-[14px] text-ink-secondary hover:text-ink transition-colors duration-state-change py-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+            className="font-label text-[13.5px] xl:text-[14px] text-ink-secondary hover:text-ink transition-colors duration-state-change py-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
           >
             Philosophy
           </button>
         </nav>
 
         {/* Zone 3: Theme Switcher, Profile Access & Primary CTA */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div className="hidden sm:flex">
+        <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
+          <div className="hidden sm:flex shrink-0">
             <ThemeSwitcher variant="dropdown" />
           </div>
 
@@ -110,32 +126,38 @@ export function Navbar({
             variant="ghost"
             size="sm"
             onClick={onOpenSignIn}
-            className="hidden sm:inline-flex"
+            className="hidden sm:inline-flex px-2.5 xl:px-3"
             leftIcon={
               travelerName ? (
                 <span
                   aria-hidden="true"
-                  className="w-5 h-5 rounded-full bg-accent-soft text-accent-soft-ink font-label text-[11px] font-semibold inline-flex items-center justify-center uppercase"
+                  className="w-5 h-5 rounded-full bg-accent-soft text-accent-soft-ink font-label text-[11px] font-semibold inline-flex items-center justify-center uppercase shrink-0"
                 >
                   {travelerName.charAt(0)}
                 </span>
               ) : (
-                <span className="material-symbols-outlined text-[17px] text-ink-secondary" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[17px] text-ink-secondary shrink-0"
+                  aria-hidden="true"
+                >
                   person
                 </span>
               )
             }
           >
-            {travelerName ? travelerName : 'Sign in'}
+            <span className="inline-block max-w-[78px] xl:max-w-[116px] truncate align-bottom">
+              {travelerName ? travelerName : 'Sign in'}
+            </span>
           </Button>
 
           <Button
             variant="primary"
             size="md"
             onClick={() => handleNav('planner')}
-            className="px-5"
+            className="px-3.5 sm:px-4 xl:px-5 text-[13.5px] xl:text-[14px]"
           >
-            Plan Journey
+            <span className="hidden min-[390px]:inline">Plan Journey</span>
+            <span className="min-[390px]:hidden">Plan</span>
           </Button>
 
           <IconButton
@@ -145,7 +167,7 @@ export function Navbar({
             label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden"
+            className="lg:hidden"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -154,10 +176,10 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Tablet / Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="animate-tripora-pop-in md:hidden border-t border-hairline bg-surface/95 backdrop-blur-2xl px-4 py-5 shadow-lg">
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
+        <div className="animate-tripora-pop-in lg:hidden border-t border-hairline bg-surface/96 backdrop-blur-2xl px-4 sm:px-6 py-5 shadow-lg max-h-[calc(100dvh-72px)] overflow-y-auto">
+          <nav aria-label="Mobile" className="max-w-xl mx-auto flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.view;
               return (
@@ -208,7 +230,7 @@ export function Navbar({
               <span className="px-1 font-label text-label-sm uppercase tracking-wider text-ink-muted">
                 Appearance
               </span>
-              <ThemeSwitcher variant="segmented" />
+              <ThemeSwitcher variant="compact" />
             </div>
           </nav>
         </div>

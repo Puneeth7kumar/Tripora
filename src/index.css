@@ -292,9 +292,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    max-width: 100%;
+    scrollbar-gutter: stable;
   }
 
   body {
+    overflow-x: clip;
+    max-width: 100%;
+    min-height: 100dvh;
     background-color: var(--tripora-bg-canvas);
     color: var(--tripora-text-primary);
     transition:

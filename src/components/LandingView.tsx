@@ -444,9 +444,9 @@ export function LandingView({
                 onSubmit={handleHeroSubmit}
                 role="search"
                 aria-label="Quick journey planner"
-                className="bg-surface/94 dark:bg-[#111A16]/90 backdrop-blur-2xl border border-pure-white/35 dark:border-hairline rounded-2xl lg:rounded-full p-2.5 shadow-lg grid grid-cols-1 md:grid-cols-[1.35fr_1fr_1.25fr_auto] items-center gap-1.5"
+                className="bg-surface/94 dark:bg-[#111A16]/90 backdrop-blur-2xl border border-pure-white/35 dark:border-hairline rounded-2xl lg:rounded-full p-2.5 shadow-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.25fr_auto] items-center gap-1.5"
               >
-                <div className="flex items-center gap-3 px-4 py-2 rounded-xl lg:rounded-none md:border-r md:border-hairline">
+                <div className="flex items-center gap-3 px-4 py-2 rounded-xl lg:rounded-none sm:border-r sm:border-hairline min-w-0">
                   <span className="material-symbols-outlined text-[20px] text-accent shrink-0" aria-hidden="true">
                     location_on
                   </span>
@@ -468,7 +468,7 @@ export function LandingView({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-2 rounded-xl lg:rounded-none md:border-r md:border-hairline">
+                <div className="flex items-center gap-3 px-4 py-2 rounded-xl lg:rounded-none lg:border-r lg:border-hairline min-w-0">
                   <span className="material-symbols-outlined text-[20px] text-ink-secondary shrink-0" aria-hidden="true">
                     calendar_today
                   </span>
@@ -489,7 +489,7 @@ export function LandingView({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-2">
+                <div className="flex items-center gap-3 px-4 py-2 sm:border-r sm:border-hairline lg:border-r-0 min-w-0">
                   <span className="material-symbols-outlined text-[20px] text-ink-secondary shrink-0" aria-hidden="true">
                     group
                   </span>
@@ -518,7 +518,7 @@ export function LandingView({
                   type="submit"
                   variant="primary"
                   size="lg"
-                  className="w-full md:w-auto px-7 py-3.5"
+                  className="w-full lg:w-auto px-7 py-3.5"
                   leftIcon={
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                       auto_awesome
